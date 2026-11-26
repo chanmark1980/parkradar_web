@@ -1,0 +1,18 @@
+# ParkRadar HK
+> Real-time Hong Kong parking vacancy, hourly rate comparison, and EV charging bay radar powered by HKSAR Digital Policy Office (DATA.GOV.HK) Open API (integrating Transport Department & Energizing Kowloon East Office).
+
+## Key Pages
+- [繁體中文主頁 (HK Live Parking & EV Map)](https://parkradar.hk/zh-hk/)
+- [简体中文主页 (香港实时停车位与EV充电)](https://parkradar.hk/zh-cn/)
+- [English Home (HK Live Parking & EV Radar)](https://parkradar.hk/en/)
+- [全港 EV 電動車充電專區](https://parkradar.hk/zh-hk/ev-charging.html)
+- [港島區泊車攻略](https://parkradar.hk/zh-hk/districts/hk-island.html)
+- [九龍區泊車攻略](https://parkradar.hk/zh-hk/districts/kowloon.html)
+- [新界區泊車攻略](https://parkradar.hk/zh-hk/districts/new-territories.html)
+- [商戶免費嵌入小工具](https://parkradar.hk/zh-hk/embed.html)
+
+## Official Data Source
+- Dataset: Parking Vacancy Data (One-Stop Version) — Digital Policy Office, HKSAR Government
+- Traditional Chinese: https://data.gov.hk/tc-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy
+- English: https://data.gov.hk/en-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy
+- JSON API: https://api.data.gov.hk/v1/carpark-info-vacancy

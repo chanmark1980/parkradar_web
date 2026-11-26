@@ -1,0 +1,107 @@
+{
+  "container_notes": "Import/map these Custom Event Triggers in GTM and forward to GA4 Event Tags.",
+  "custom_events": [
+    {
+      "event": "radar_page_view",
+      "params": [
+        "view_mode",
+        "page_language",
+        "theme_mode"
+      ]
+    },
+    {
+      "event": "virtual_page_view",
+      "params": [
+        "page",
+        "page_language"
+      ]
+    },
+    {
+      "event": "search",
+      "params": [
+        "search_term",
+        "results_count"
+      ]
+    },
+    {
+      "event": "district_filter_select",
+      "params": [
+        "region"
+      ]
+    },
+    {
+      "event": "ev_filter_toggle",
+      "params": [
+        "ev_only"
+      ]
+    },
+    {
+      "event": "daynight_filter_toggle",
+      "params": [
+        "active"
+      ]
+    },
+    {
+      "event": "view_mode_switch",
+      "params": [
+        "view_mode"
+      ]
+    },
+    {
+      "event": "map_marker_click",
+      "params": [
+        "park_id",
+        "district"
+      ]
+    },
+    {
+      "event": "carpark_detail_view",
+      "params": [
+        "park_id",
+        "hourly_rate"
+      ]
+    },
+    {
+      "event": "navigation_outbound_click",
+      "params": [
+        "park_id"
+      ]
+    },
+    {
+      "event": "gps_nearest_used",
+      "params": []
+    },
+    {
+      "event": "ad_impression",
+      "params": [
+        "ad_id"
+      ]
+    },
+    {
+      "event": "ad_click",
+      "params": [
+        "ad_id"
+      ]
+    },
+    {
+      "event": "embed_code_copy",
+      "params": [
+        "region"
+      ]
+    },
+    {
+      "event": "multi_source_sync_complete",
+      "params": [
+        "active_feeds",
+        "feed_count",
+        "total_carparks"
+      ]
+    },
+    {
+      "event": "consent_update",
+      "params": [
+        "status"
+      ]
+    }
+  ]
+}
