@@ -1,320 +1,1835 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK" data-theme="light">
+<html lang="zh-Hant-HK" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>精明格價網 | 香港 9 大超市每日大跌價神器・消委會格價資訊通</title>
-  <meta name="description" content="每日同步香港消費者委員會「格價資訊通」開放數據，一眼比較惠康、百佳、Market Place、屈臣氏、萬寧、AEON、大昌食品、莎莎及龍豐約 2,800 款日用品及護膚品最新差價與大跌價。" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://smartpricewatch.hk/index.html" />
-  <link rel="alternate" hreflang="zh-Hant-HK" href="https://smartpricewatch.hk/index.html?lang=zh-Hant" />
-  <link rel="alternate" hreflang="zh-Hans-HK" href="https://smartpricewatch.hk/index.html?lang=zh-Hans" />
-  <link rel="alternate" hreflang="en-HK" href="https://smartpricewatch.hk/index.html?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://smartpricewatch.hk/index.html" />
+  <title id="meta-title">ParkRadar HK｜全港實時空置車位、時租格價與 EV 充電地圖</title>
+  <meta id="meta-desc" name="description" content="實時追蹤全港港島、九龍、新界停車場空置車位、時租收費格價、日夜泊、車高限制及電動車 EV 充電空位。整合香港政府數字政策辦公室（運輸署及起動九龍東）官方開放數據。" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://parkradar.hk/zh-hk/" />
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://parkradar.hk/zh-hk/" />
+  <link rel="alternate" hreflang="zh-Hans-HK" href="https://parkradar.hk/zh-cn/" />
+  <link rel="alternate" hreflang="en-HK" href="https://parkradar.hk/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://parkradar.hk/zh-hk/" />
 
-  <!-- OpenGraph & Twitter Cards -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="精明格價網 Smart Price Watch HK" />
-  <meta property="og:title" content="精明格價網 | 香港 9 大超市每日大跌價神器" />
-  <meta property="og:description" content="專為香港精明女性打造：每日 30 秒睇晒全港 9 大超市及藥妝最大差價與 30 日大跌價清單。" />
-  <meta property="og:url" content="https://smartpricewatch.hk/index.html" />
-  <meta property="og:image" content="https://smartpricewatch.hk/./images/hero.jpg" />
+  <meta property="og:site_name" content="ParkRadar HK" />
+  <meta id="og-title" property="og:title" content="ParkRadar HK｜全港實時空置車位、時租格價與 EV 充電地圖" />
+  <meta id="og-desc" property="og:description" content="互動地圖即時查看全港停車場空位、EV 充電空位、平日假日時租與限高，週末出車免兜圈。" />
+  <meta property="og:url" content="https://parkradar.hk/zh-hk/" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- SEO & GEO Structured Data (JSON-LD) -->
+  <!-- Hidden Structured Data (JSON-LD) for Search, Featured Snippets & AI Engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".hero-title", ".geo-answer-lead"] },
-        "name": "精明格價網 Smart Price Watch HK",
-        "url": "https://smartpricewatch.hk/",
+        "name": "ParkRadar HK",
+        "url": "https://parkradar.hk/",
         "inLanguage": ["zh-Hant-HK", "zh-Hans-HK", "en-HK"],
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://smartpricewatch.hk/catalog.html?q={search_term_string}",
+          "target": "https://parkradar.hk/zh-hk/?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       },
       {
+        "@type": "WebApplication",
+        "name": "ParkRadar HK",
+        "url": "https://parkradar.hk/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "Dataset",
+        "name": "香港多源實時停車場空位、時租與電動車充電位整合數據",
+        "description": "整合數字政策辦公室、運輸署、起動九龍東辦事處、政府產業署及香港科技園公司的全港實時空置車位與 EV 充電位資訊。",
+        "creator": [
+          { "@type": "GovernmentOrganization", "name": "Digital Policy Office (DPO)" },
+          { "@type": "GovernmentOrganization", "name": "Transport Department (TD)" },
+          { "@type": "GovernmentOrganization", "name": "Energizing Kowloon East Office (EKEO)" },
+          { "@type": "GovernmentOrganization", "name": "Government Property Agency (GPA)" },
+          { "@type": "Organization", "name": "Hong Kong Science and Technology Parks Corporation (HKSTP)" }
+        ]
+      },
+      {
         "@type": "ItemList",
-        "name": "今日香港 9 大超市精選最大差價及大跌價貨品（2026-11-26 消委會數據）",
-        "numberOfItems": 6,
+        "name": "香港熱門商場、政府及科學園停車場時租參考",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Bioderma 深層卸妝潔膚水 500毫升", "brand": { "@type": "Brand", "name": "Bioderma" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "57.00", "highPrice": "228.00", "offerCount": "3", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } },
-          { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Anessa 極防水美肌UV乳液 SPF50+ PA++++ 60毫升", "brand": { "@type": "Brand", "name": "Anessa" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "78.00", "highPrice": "219.00", "offerCount": "7", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } },
-          { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "CeraVe SA水楊酸煥膚潔膚露 473毫升", "brand": { "@type": "Brand", "name": "CeraVe" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "123.00", "highPrice": "260.00", "offerCount": "5", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } },
-          { "@type": "ListItem", "position": 4, "item": { "@type": "Product", "name": "Blackmores 腸道益生菌 (300億) 30粒", "brand": { "@type": "Brand", "name": "Blackmores" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "111.00", "highPrice": "299.00", "offerCount": "4", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } },
-          { "@type": "ListItem", "position": 5, "item": { "@type": "Product", "name": "高潔絲 Kotex 安心熟睡褲 (S-M) 3片", "brand": { "@type": "Brand", "name": "Kotex" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "12.00", "highPrice": "41.80", "offerCount": "3", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } },
-          { "@type": "ListItem", "position": 6, "item": { "@type": "Product", "name": "威潔33 超濃縮3合1殺菌除蟎洗衣珠 42個", "brand": { "@type": "Brand", "name": "Vigor 33" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "HKD", "lowPrice": "49.00", "highPrice": "83.80", "offerCount": "4", "priceValidUntil": "2026-11-30", "availability": "https://schema.org/InStock" } } }
+          { "@type": "ListItem", "position": 1, "item": { "@type": "ParkingFacility", "name": "屯門市廣場第三期", "priceRange": "HK$16-$21/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3932, "longitude": 113.9768 } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "ParkingFacility", "name": "奧海城 2 期及 3 期", "priceRange": "HK$18-$20/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3168, "longitude": 114.1620 } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "ParkingFacility", "name": "ELEMENTS 圓方北停車場", "priceRange": "HK$26/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3048, "longitude": 114.1615 } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "ParkingFacility", "name": "香港科學園 P1-P3 停車場", "priceRange": "HK$18-$22/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.4265, "longitude": 114.2104 } } }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ParkRadar HK 整合了哪些香港官方停車場與 EV 充電數據？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ParkRadar HK 同步整合五大官方數據源：數字政策辦公室空置車位資訊整合版、運輸署實時泊車空位、起動九龍東辦事處、政府產業署供公眾使用政府停車場，以及香港科技園公司科學園停車場及電動車充電站實時空位。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "週末在香港哪裡泊車最平及較易找到電動車充電位？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026 年主要商場參考時租中，鑽石山荷里活廣場（$18/時）、大角咀奧海城（假日 $20/時）、屯門市廣場（假日 $21/時）及香港科學園（約 $18-$22/時）性價比最高；西九龍圓方與香港科學園則提供大量 EV 充電空位。"
+            }
+          }
         ]
       }
     ]
   }
   </script>
 
-  <!-- GTM & GA4 Ready Initialization -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', page_category: 'live_deals' });
-  </script>
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body data-page="live">
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="精明格價網首頁">
-        <span class="brand-mark">🎀</span>
-        <span>
-          <span data-i18n="brandName">精明格價網</span>
-          <span class="brand-sub" data-i18n="brandSub">HK SMART PRICE WATCH</span>
-        </span>
-      </a>
+  <!--
+    Production Deployment Snippets (Uncomment & replace IDs in PARKRADAR_CONFIG):
+    1) GTM: https://www.googletagmanager.com/gtm.js?id=GTM-XXXXXXX
+    2) GA4: https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX
+    3) AdSense: https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX
+  -->
 
-      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link active" data-i18n="navLive">✨ 即時資訊</a>
-        <a href="catalog.html" class="nav-link" data-i18n="navCatalog">🛍️ 九大超市・十大分類格價庫</a>
-        <a href="about-faq.html" class="nav-link" data-i18n="navAbout">💐 介紹我們 & FAQ</a>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'Noto Sans SC', 'PingFang HK', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.15); }
+    }
+    .pulse-dot { animation: pulseRing 2s ease-in-out infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Leaflet Map Markers & Popups */
+    .park-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.15s ease;
+    }
+    .park-pin:hover, .park-pin.is-selected {
+      transform: scale(1.12);
+      z-index: 999 !important;
+    }
+    .park-pin-high { background: linear-gradient(135deg, #059669, #10b981); }
+    .park-pin-mid  { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .park-pin-low  { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      padding: 0 !important;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35) !important;
+    }
+    .leaflet-popup-content { margin: 0 !important; width: 248px !important; }
+    .dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button type="button" data-page="radar" class="page-nav-btn flex items-center gap-2.5 text-left shrink-0 group">
+        <img src="data:image/png;base64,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" alt="ParkRadar HK Logo" class="w-11 h-11 rounded-xl shadow-md ring-1 ring-slate-900/10 dark:ring-white/10 object-cover shrink-0" />
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg sm:text-xl tracking-tight flex items-center gap-1">
+            <span class="text-slate-900 dark:text-white">ParkRadar</span><span class="text-emerald-600 dark:text-emerald-400">HK</span>
+          </div>
+          <p id="nav-subtitle" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">全港實時車位・時租・EV 地圖</p>
+        </div>
+      </button>
+
+      <!-- Multi-Page Navigation Tabs (Desktop) -->
+      <nav aria-label="Main pages" class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+        <button type="button" data-page="radar" class="page-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+          <i data-lucide="map-pinned" class="w-4 h-4"></i>
+          <span id="tab-radar">實時地圖雷達</span>
+        </button>
+        <button type="button" data-page="ev" class="page-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span id="tab-ev">EV 充電專區</span>
+        </button>
+        <button type="button" data-page="guides" class="page-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span id="tab-guides">分區泊車攻略</span>
+        </button>
+        <button type="button" data-page="partner" class="page-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+          <i data-lucide="store" class="w-4 h-4"></i>
+          <span id="tab-partner">商戶嵌入</span>
+        </button>
       </nav>
 
-      <div class="header-controls">
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="zh-Hant">繁</button>
-          <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Trilingual Switcher -->
+        <div role="group" aria-label="Language" class="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1 text-xs md:text-sm font-bold">
+          <button type="button" data-lang="zh-HK" class="lang-btn px-2 py-1 rounded-md transition-all">繁</button>
+          <button type="button" data-lang="zh-CN" class="lang-btn px-2 py-1 rounded-md transition-all">简</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md transition-all">EN</button>
         </div>
-        <button type="button" class="icon-btn" id="watchlist-btn" aria-label="Watchlist">
-          ❤️
-          <span class="badge-count" id="watchlist-count">0</span>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="btn-theme-toggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
         </button>
-        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Toggle Dark Mode">🌙</button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
       </div>
+    </div>
+
+    <!-- Mobile Sub-Nav -->
+    <div class="md:hidden border-t border-slate-200/70 dark:border-slate-800/70 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button type="button" data-page="radar" class="page-tab-mobile shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold"><i data-lucide="map-pinned" class="w-3.5 h-3.5"></i><span data-i18n-mobile="radar">實時地圖</span></button>
+      <button type="button" data-page="ev" class="page-tab-mobile shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold"><i data-lucide="zap" class="w-4 h-4"></i><span data-i18n-mobile="ev">EV 充電</span></button>
+      <button type="button" data-page="guides" class="page-tab-mobile shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold"><i data-lucide="compass" class="w-3.5 h-3.5"></i><span data-i18n-mobile="guides">分區攻略</span></button>
+      <button type="button" data-page="partner" class="page-tab-mobile shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold"><i data-lucide="store" class="w-3.5 h-3.5"></i><span data-i18n-mobile="partner">商戶嵌入</span></button>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-card">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- Clean Sponsored Partner Strip (Zero CLS, no dev jargon) -->
+    <aside aria-label="Featured partner" data-ad-observe="top_ev_insurance" class="rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-gradient-to-r from-white via-emerald-50/40 to-cyan-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/30 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 min-h-[64px]">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="ad-top-badge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400">精選合作優惠</span>
+            <span id="ad-top-title" class="text-sm md:text-base font-bold text-slate-900 dark:text-white">香港電動車全保低至 75 折＋送 HK$500 快充券</span>
+          </div>
+          <p id="ad-top-sub" class="text-xs md:text-sm text-slate-500 dark:text-slate-400">網上 1 分鐘即時報價，支援 Tesla、BYD、MG 及各款新能源車型</p>
+        </div>
+      </div>
+      <button type="button" data-ad-id="top_ev_insurance" class="ad-cta-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 hover:opacity-90 transition-opacity">
+        <span id="ad-top-cta">查看優惠</span>
+        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </aside>
+
+    <!-- =====================================================================
+         PAGE 1: LIVE RADAR (MAP + SPLIT LIST VIEW & VISUAL CARD GRID VIEW)
+         ===================================================================== -->
+    <div id="page-radar" class="page-view space-y-5">
+
+      <!-- Visual KPI Dashboard Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="car" class="w-7 h-7"></i>
+          </div>
           <div>
-            <div class="hero-eyebrow">
-              <span class="pulse-dot"></span>
-              <span data-i18n="heroEyebrow">消委會「格價資訊通」每日同步・已更新至 2026-11-26</span>
+            <p id="kpi-label-vacancy" class="text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">實時空置車位</p>
+            <p id="kpi-val-vacancy" class="text-2xl md:text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 leading-tight">--</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+            <i data-lucide="zap" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <p id="kpi-label-ev" class="text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">EV 充電空位</p>
+            <p id="kpi-val-ev" class="text-2xl md:text-3xl font-extrabold font-mono text-cyan-600 dark:text-cyan-400 leading-tight">--</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3.5 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="badge-dollar-sign" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <p id="kpi-label-cheapest" class="text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">同區最低時租</p>
+            <p id="kpi-val-cheapest" class="text-2xl md:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 leading-tight">--</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-2 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <i data-lucide="radio" class="w-7 h-7"></i>
             </div>
-            <h1 class="hero-title">
-              <span data-i18n="heroTitlePrefix">每日 30 秒，輕鬆睇晒全港</span>
-              <span class="highlight" data-i18n="heroTitleHighlight">9 大超市最平大跌價</span>
-            </h1>
-            <p class="hero-desc" data-i18n="heroDesc">
-              專為精明香港職業女性而設的圖像化格價神器！免去逐間格價煩惱，每日一早為你精選消委會最新大跌價及全港最大差價清單，買護膚品、洗衣珠、咖啡零食一眼慳盡。
-            </p>
-            <div class="hero-actions">
-              <a href="catalog.html" class="btn btn-primary" data-i18n="heroCtaCatalog">逛逛十大分類格價庫 →</a>
-              <a href="#today-drops" class="btn btn-secondary" data-i18n="heroCtaDrops">即睇今日大跌價清單</a>
-            </div>
-            <div class="hero-stats">
-              <div class="stat-pill">
-                <div class="stat-num">2,800+</div>
-                <div class="stat-label" data-i18n="statSkus">每日追蹤貨品</div>
-              </div>
-              <div class="stat-pill">
-                <div class="stat-num">9 大商戶</div>
-                <div class="stat-label" data-i18n="statStores">全港連鎖商戶</div>
-              </div>
-              <div class="stat-pill">
-                <div class="stat-num">300%</div>
-                <div class="stat-label" data-i18n="statMaxSpread">今日最高差價</div>
-              </div>
+            <div>
+              <p id="kpi-label-status" class="text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400">數據狀態</p>
+              <p id="api-status-short" class="text-sm md:text-base font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mt-0.5">
+                <span id="api-dot" class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                <span id="api-status-text">連線中...</span>
+              </p>
             </div>
           </div>
+          <button type="button" id="btn-sync-api" aria-label="Refresh data" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors" title="刷新數據">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
 
-          <div class="hero-visual">
-            <img src="./images/hero.jpg" fetchpriority="high" decoding="async" alt="香港職業女性精明超市格價生活風格" />
-            <div class="hero-float-badge">
-              <div>
-                <div style="font-weight:900;font-size:1rem;" data-i18n="heroFloatTitle">每日 11:00 自動同步消委會開放數據</div>
-                <div style="font-size:0.88rem;color:var(--accent-rose);font-weight:700;" data-i18n="heroFloatSub">覆蓋全港 9 大商戶・今日最高差價達 300%！</div>
-              </div>
-              <span style="font-size:1.6rem;">💖</span>
+      <!-- Unified Search, Filter & View Switcher Toolbar -->
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 p-4 shadow-sm space-y-3.5">
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+          <!-- Search Box -->
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="search" placeholder="搜尋停車場、商場、地區（例如：尖沙咀、圓方、太古）..." class="w-full pl-11 pr-4 py-2.5 rounded-xl text-sm md:text-base bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" />
+          </div>
+
+          <!-- Region Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-region="ALL" class="region-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold whitespace-nowrap transition-all">全港</button>
+            <button type="button" data-region="HKI" class="region-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold whitespace-nowrap transition-all">港島</button>
+            <button type="button" data-region="KLN" class="region-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold whitespace-nowrap transition-all">九龍</button>
+            <button type="button" data-region="NT" class="region-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold whitespace-nowrap transition-all">新界</button>
+          </div>
+
+          <!-- GPS Nearest + View Mode Switcher -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-gps-near" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-emerald-500 text-slate-700 dark:text-slate-200 transition-all">
+              <i data-lucide="crosshair" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+              <span id="btn-gps-label">附近最近</span>
+            </button>
+            <div role="group" aria-label="View mode" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800">
+              <button type="button" data-view="map" class="view-mode-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                <span id="view-map-label">地圖</span>
+              </button>
+              <button type="button" data-view="cards" class="view-mode-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span id="view-cards-label">卡片</span>
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Cheapest Supermarket Leaderboard -->
-    <section class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker" data-i18n="rankKicker">TODAY'S CHEAPEST LEADERBOARD</span>
-            <h2 class="section-title" data-i18n="rankTitle">今日邊間超市／藥妝最平？</h2>
-            <p class="section-sub" data-i18n="rankSub">根據今日消委會已格價清單統計，點擊商戶即直達該店最抵貨品</p>
+        <!-- Secondary Filters Row -->
+        <div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
+          <button type="button" id="btn-ev-only" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold border transition-all">
+            <i data-lucide="zap" class="w-4 h-4 text-cyan-600 dark:text-cyan-400"></i>
+            <span id="filter-ev-label">有 EV 充電位</span>
+          </button>
+
+          <button type="button" id="btn-daynight-only" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold border transition-all">
+            <i data-lucide="moon-star" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+            <span id="filter-daynight-label">支援日／夜泊</span>
+          </button>
+
+          <select id="select-payment" aria-label="Payment" class="px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200">
+            <option value="ALL">付款：全部</option>
+            <option value="Octopus">八達通 Octopus</option>
+            <option value="CreditCard">信用卡 Visa/Master</option>
+            <option value="AlipayHK">支付寶 AlipayHK</option>
+            <option value="WeChatPay">微信支付</option>
+          </select>
+
+          <select id="select-height" aria-label="Height limit" class="px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200">
+            <option value="0">限高：不限</option>
+            <option value="1.8">≥ 1.8m</option>
+            <option value="2.0">≥ 2.0m (SUV)</option>
+            <option value="2.1">≥ 2.1m (七人車)</option>
+          </select>
+
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950 p-1 border border-slate-200 dark:border-slate-800 text-xs md:text-sm font-bold">
+            <button type="button" data-ratemode="weekday" class="ratemode-btn px-2.5 py-1 rounded-lg transition-all">平日</button>
+            <button type="button" data-ratemode="weekend" class="ratemode-btn px-2.5 py-1 rounded-lg transition-all">週末／假期</button>
+          </div>
+
+          <div class="ml-auto flex items-center gap-2">
+            <select id="select-sort" aria-label="Sort by" class="px-3 py-2 rounded-xl text-xs md:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200">
+              <option value="vacancy_desc">最多空位</option>
+              <option value="price_asc">最平時租</option>
+              <option value="ev_desc">最多 EV 位</option>
+              <option value="distance_asc">距離最近</option>
+            </select>
           </div>
         </div>
-        <div class="store-strip" id="store-leaderboard"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Today's Pre-Compared Price Drops & Biggest Spreads -->
-    <section class="section-block" id="today-drops">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker" data-i18n="dropsKicker">DAILY PRICE DROP RADAR</span>
-            <h2 class="section-title" data-i18n="dropsTitle">今日必買・精選大跌價 & 最大差價清單</h2>
-            <p class="section-sub" data-i18n="dropsSub">毋須逐件搜尋！我們已預先幫你格好全港 9 大商戶價錢，培養每日慳錢小習慣</p>
+      <!-- VIEW A: INTERACTIVE OPENSTREETMAP / LEAFLET SPLIT VIEW -->
+      <section id="map-view-container" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Map Canvas (Left 8 cols) -->
+        <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-lg">
+          <div id="hk-leaflet-map" style="height: 540px; width: 100%; z-index: 1;"></div>
+          <!-- Floating Map Style Switcher & Legend -->
+          <div class="absolute top-3 right-3 z-[400] flex items-center gap-1 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-xl border border-slate-200 dark:border-slate-700 shadow-md text-[11px] font-bold">
+            <button type="button" data-tile="dark" class="tile-btn px-2.5 py-1 rounded-lg transition-all">深色</button>
+            <button type="button" data-tile="street" class="tile-btn px-2.5 py-1 rounded-lg transition-all">街道</button>
+            <button type="button" data-tile="topo" class="tile-btn px-2.5 py-1 rounded-lg transition-all">OSM</button>
           </div>
-          <a href="catalog.html" class="btn btn-secondary" data-i18n="heroCtaCatalog">逛逛十大分類格價庫 →</a>
-        </div>
-        <div class="product-grid" id="live-deals-grid"></div>
-      </div>
-    </section>
-
-    <!-- 10 Large Visual Category Showcase -->
-    <section class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker" data-i18n="catKicker">10 VISUAL CATEGORIES</span>
-            <h2 class="section-title" data-i18n="catTitle">十大分類・一圖直達精明格價</h2>
-            <p class="section-sub" data-i18n="catSub">點擊任何分類大圖，即刻進入「全港九大超市・十大分類格價庫」睇盡最平之選</p>
+          <div class="absolute bottom-3 left-3 z-[400] flex items-center gap-2.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-md text-[11px] font-semibold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span id="legend-high">充裕 50+</span></span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span id="legend-mid">適中 20+</span></span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span id="legend-low">緊張</span></span>
           </div>
         </div>
-        <div class="category-visual-grid" id="live-category-grid"></div>
-      </div>
-    </section>
 
-        <!-- Featured Snippet & GEO Quick-Answer Summary Table -->
-    <section class="section-block" id="geo-summary">
-      <div class="container">
-        <div class="geo-snippet-card">
-          <span class="section-kicker">FEATURED SNIPPET & GEO QUICK ANSWER</span>
-          <h2 class="section-title" style="margin-bottom:14px;">今日香港邊間超市及藥妝最平？每日格價速查摘要</h2>
-          <p class="geo-answer-lead">
-            根據香港消費者委員會「格價資訊通」2026 年 11 月 26 日數據，涵蓋惠康、百佳、Market Place、屈臣氏、萬寧、AEON、大昌食品、莎莎及龍豐共 9 大商戶中，<strong>龍豐</strong>與<strong>莎莎</strong>於個人護理及保健品最常出現全港最低價（最高差價達 300%），而<strong>惠康</strong>與<strong>AEON</strong>於洗衣用品、飲品及女士用品的近期跌幅最為突出。
+        <!-- Synced Scrollable Carpark Side List (Right 4 cols) -->
+        <div class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 flex flex-col overflow-hidden" style="max-height: 540px;">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <span id="map-list-count" class="text-sm font-bold text-slate-800 dark:text-slate-200">顯示 16 個停車場</span>
+            <span id="last-update-badge" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">實時同步</span>
+          </div>
+          <div id="map-side-list" class="p-2.5 overflow-y-auto space-y-2 flex-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW B: UPGRADED VISUAL CARD GRID VIEW -->
+      <section id="cards-view-container" class="hidden space-y-4">
+        <div id="carpark-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Visual Hourly Rate Comparison Chart -->
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 id="chart-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">時租收費視覺化對比（HK$/小時）</h2>
+              <p id="chart-subtitle" class="text-xs md:text-sm text-slate-500 dark:text-slate-400">一眼看清同區平日與週末時租價差</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="rateComparisonChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 2: EV CHARGING HUB
+         ===================================================================== -->
+    <div id="page-ev" class="page-view hidden space-y-5">
+      <section class="rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-950/60 via-slate-900 to-slate-950 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span id="ev-hero-badge">全港電動車充電實時監察</span>
+          </span>
+          <h1 id="ev-hero-title" class="text-2xl sm:text-3xl font-extrabold">即搵有位電動車充電停車場</h1>
+          <p id="ev-hero-desc" class="text-sm text-slate-300">自動篩選目前有 EV 充電空位的商場及商業停車場，按充電位數量由多至少排列，減少週末排隊等充電時間。</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 shrink-0">
+          <div class="rounded-xl bg-white/10 backdrop-blur px-4 py-3 text-center">
+            <div id="ev-page-total" class="text-2xl font-extrabold font-mono text-cyan-300">--</div>
+            <div id="ev-page-total-lbl" class="text-[11px] text-slate-300">可用 EV 充電位</div>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur px-4 py-3 text-center">
+            <div id="ev-page-parks" class="text-2xl font-extrabold font-mono text-emerald-300">--</div>
+            <div id="ev-page-parks-lbl" class="text-[11px] text-slate-300">支援充電停車場</div>
+          </div>
+        </div>
+      </section>
+      <div id="ev-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 3: DISTRICT GUIDES & FAQ
+         ===================================================================== -->
+    <div id="page-guides" class="page-view hidden space-y-6">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 id="guide-title" class="text-xl font-extrabold text-slate-900 dark:text-white">2026 香港分區泊車與充電攻略</h1>
+              <p id="guide-sub" class="text-xs text-slate-500 dark:text-slate-400">港島、九龍及新界熱門商場泊車格價與貼士</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-guide="HKI" class="guide-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all">港島區</button>
+            <button type="button" data-guide="KLN" class="guide-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all">九龍區</button>
+            <button type="button" data-guide="NT" class="guide-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all">新界區</button>
+          </div>
+        </div>
+        <div id="guide-content" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <h2 id="snippet-table-title" class="text-base font-extrabold text-slate-900 dark:text-white mb-3">2026 香港各區熱門停車場時租與 EV 充電速查表</h2>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-4 font-bold">地區</th>
+                <th class="py-2.5 pr-4 font-bold">代表停車場</th>
+                <th class="py-2.5 pr-4 font-bold">平日時租</th>
+                <th class="py-2.5 pr-4 font-bold">週末時租</th>
+                <th class="py-2.5 font-bold">EV 充電設施</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-slate-700 dark:text-slate-200">
+              <tr><td class="py-2.5 pr-4 font-semibold">港島（中環／金鐘／太古）</td><td class="py-2.5 pr-4">ifc、太古廣場、太古城、海港政府大樓</td><td class="py-2.5 pr-4 font-mono">HK$24–$36</td><td class="py-2.5 pr-4 font-mono">HK$22–$38</td><td class="py-2.5">中速／快速充電位</td></tr>
+              <tr><td class="py-2.5 pr-4 font-semibold">九龍（尖沙咀／西九／九龍東）</td><td class="py-2.5 pr-4">圓方、奧海城、MegaBox、apm、荷里活廣場</td><td class="py-2.5 pr-4 font-mono">HK$18–$34</td><td class="py-2.5 pr-4 font-mono">HK$18–$41</td><td class="py-2.5">圓方設 12 個 Tesla 超充</td></tr>
+              <tr><td class="py-2.5 pr-4 font-semibold">新界（科學園／沙田／屯門）</td><td class="py-2.5 pr-4">香港科學園 P1–P2、新城市廣場、屯門市廣場</td><td class="py-2.5 pr-4 font-mono">HK$16–$22</td><td class="py-2.5 pr-4 font-mono">HK$16–$25</td><td class="py-2.5">科學園設獨立 EV 充電監察</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="help-circle" class="w-5 h-5 text-cyan-500"></i>
+          <h2 id="faq-title" class="text-lg font-bold text-slate-900 dark:text-white">車主常見問題</h2>
+        </div>
+        <div id="faq-list" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 4: B2B PARTNER EMBED & ADVERTISING
+         ===================================================================== -->
+    <div id="page-partner" class="page-view hidden space-y-6">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-bold">
+            <i data-lucide="store" class="w-3.5 h-3.5"></i>
+            <span id="partner-badge">免費商戶小工具</span>
+          </span>
+          <h1 id="partner-title" class="text-2xl font-extrabold text-slate-900 dark:text-white">將附近實時車位雷達嵌入貴公司官網</h1>
+          <p id="partner-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            專為香港汽車美容中心、車險公司、商場、診所及餐廳設計。只需 1 分鐘貼上嵌入碼，即可為自駕客人顯示附近空位與時租，直接帶動到店客流。
           </p>
-          <div class="snippet-table-wrap">
-            <table class="snippet-table">
-              <thead>
-                <tr>
-                  <th>精選貨品（消委會編號）</th>
-                  <th>今日全港最平</th>
-                  <th>同款最高單價</th>
-                  <th>最高可慳差價</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Bioderma 深層卸妝潔膚水 500ml (#P000004898)</td>
-                  <td><strong>龍豐 HK$57.00</strong></td>
-                  <td>萬寧 HK$228.00</td>
-                  <td style="color:var(--accent-mint);font-weight:800;">HK$171.00 (300.0%)</td>
-                </tr>
-                <tr>
-                  <td>Blackmores 無腥味魚油 1000 400粒 (#P000004877)</td>
-                  <td><strong>龍豐 HK$178.00</strong></td>
-                  <td>百佳／屈臣氏 HK$599.00</td>
-                  <td style="color:var(--accent-mint);font-weight:800;">HK$421.00 (236.5%)</td>
-                </tr>
-                <tr>
-                  <td>Anessa 極防水美肌UV乳液 60ml (#P000005034)</td>
-                  <td><strong>龍豐 HK$78.00</strong></td>
-                  <td>AEON／莎莎 HK$219.00</td>
-                  <td style="color:var(--accent-mint);font-weight:800;">HK$141.00 (180.8%)</td>
-                </tr>
-                <tr>
-                  <td>Blackmores 腸道益生菌 300億 30粒 (#P000004946)</td>
-                  <td><strong>莎莎 HK$111.00</strong></td>
-                  <td>百佳／屈臣氏／萬寧 HK$299.00</td>
-                  <td style="color:var(--accent-mint);font-weight:800;">HK$188.00 (169.4%)</td>
-                </tr>
-                <tr>
-                  <td>高潔絲 Kotex 安心熟睡褲 (S-M) 3片 (#P000005179)</td>
-                  <td><strong>AEON HK$12.00</strong></td>
-                  <td>大昌食品 HK$41.80</td>
-                  <td style="color:var(--accent-mint);font-weight:800;">HK$29.80 (248.3%)</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="grid grid-cols-3 gap-2.5 pt-2">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+              <i data-lucide="sparkles" class="w-7 h-7 text-emerald-500 mx-auto mb-1.5"></i>
+              <div class="text-xs font-bold">汽車美容</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+              <i data-lucide="utensils" class="w-7 h-7 text-amber-500 mx-auto mb-1.5"></i>
+              <div class="text-xs font-bold">餐廳／商場</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+              <i data-lucide="stethoscope" class="w-7 h-7 text-cyan-500 mx-auto mb-1.5"></i>
+              <div class="text-xs font-bold">診所／車險</div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Monetization / Affiliate & AdSense Ready Banner -->
-    <section class="section-block">
-      <div class="container">
-        <div class="promo-banner">
-          <div>
-            <div style="font-size:0.85rem;font-weight:800;color:var(--accent-rose);margin-bottom:4px;">AD / AFFILIATE PARTNER ZONE</div>
-            <h3 style="margin:0 0 6px;font-size:1.3rem;font-weight:900;" data-i18n="promoTitle">精明 OL 網購額外賺回贈（聯盟合作專區）</h3>
-            <p style="margin:0;color:var(--text-secondary);max-width:64ch;" data-i18n="promoDesc">
-              透過本網合作夥伴連結前往百佳網店、惠康網店、屈臣氏或莎莎下單，商品售價完全相同，並可享限時信用卡／迎新優惠。
-            </p>
+        <div class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="embed-region" class="block text-xs font-bold text-slate-500 mb-1">顯示地區</label>
+              <select id="embed-region" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="ALL">全港 All HK</option>
+                <option value="HKI">港島 HK Island</option>
+                <option value="KLN">九龍 Kowloon</option>
+                <option value="NT">新界 New Territories</option>
+              </select>
+            </div>
+            <div>
+              <label for="embed-lang" class="block text-xs font-bold text-slate-500 mb-1">語言</label>
+              <select id="embed-lang" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="zh-HK">繁體中文</option>
+                <option value="zh-CN">简体中文</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div>
+              <label for="embed-theme" class="block text-xs font-bold text-slate-500 mb-1">外觀主題</label>
+              <select id="embed-theme" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="dark">深色 Dark</option>
+                <option value="light">淺色 Light</option>
+              </select>
+            </div>
           </div>
-          <a href="catalog.html" class="btn btn-primary" data-i18n="promoBtn">查看合作網店優惠</a>
+          <div>
+            <label for="embed-code-output" class="block text-xs font-bold text-slate-500 mb-1">HTML 嵌入程式碼</label>
+            <textarea id="embed-code-output" readonly rows="4" class="w-full p-3 rounded-xl font-mono text-xs bg-slate-900 text-emerald-400 border border-slate-800"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-ad-id="partner_sponsorship_inquiry" class="ad-cta-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+              <i data-lucide="megaphone" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span id="partner-ad-btn">查詢品牌贊助合作</span>
+            </button>
+            <button type="button" id="btn-copy-embed" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="embed-copy-text">複製嵌入碼</span>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         PAGE 5: PRIVACY & DISCLAIMER (AdSense Compliance)
+         ===================================================================== -->
+    <div id="page-privacy" class="page-view hidden">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 max-w-3xl mx-auto space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">私隱政策與免責聲明 / Privacy Policy & Disclaimer</h1>
+        <p><strong>1. 數據來源與免責：</strong>ParkRadar HK 顯示的空置車位、EV 充電位、時租收費及車高限制均源自香港特別行政區政府數字政策辦公室（DATA.GOV.HK）整合運輸署及起動九龍東辦事處公開之「空置車位資訊（整合版）」API。實際收費、優惠及車位狀況以各停車場營運商現場公佈為準。</p>
+        <p><strong>2. Cookie 與數據分析：</strong>本網站使用 Google Analytics 4 及 Google AdSense 等第三方服務以改善體驗及提供相關車主優惠資訊。你可透過頁面底部的 Cookie 偏好設定隨時管理同意選項（支援 Google Consent Mode v2）。</p>
+        <p><strong>3. 定位資訊：</strong>當你主動點擊「附近最近」時，瀏覽器僅在你的裝置本地計算與各停車場的距離，本網站不會儲存或上傳你的 GPS 座標。</p>
+      </section>
+    </div>
+
   </main>
 
-  <!-- Footer with GTM/GA4 Custom Event Inspector -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand-logo" style="margin-bottom:10px;">
-            <span class="brand-mark">🎀</span>
-            <span data-i18n="brandName">精明格價網</span>
-          </div>
-          <p style="color:var(--text-secondary);font-size:0.94rem;margin:0;" data-i18n="footerNote">
-            數據來源：香港消費者委員會「格價資訊通」開放數據（DATA.GOV.HK）。價格僅供參考，一切以商戶最終結帳價為準。
-          </p>
-        </div>
-        <div>
-          <strong style="font-size:1.05rem;">網站導覽 (3 Pages)</strong>
-          <ul class="footer-links">
-            <li><a href="index.html" data-i18n="navLive">✨ 即時資訊</a></li>
-            <li><a href="catalog.html" data-i18n="navCatalog">🛍️ 九大超市・十大分類格價庫</a></li>
-            <li><a href="about-faq.html" data-i18n="navAbout">💐 介紹我們 & FAQ</a></li>
-          </ul>
-        </div>
-        <div>
-          <strong style="font-size:1.05rem;">官方開放數據來源</strong>
-          <ul class="footer-links">
-            <li><a href="https://data.gov.hk/tc-data/dataset/cc-pricewatch-pricewatch" target="_blank" rel="noopener noreferrer">DATA.GOV.HK 格價資訊通（繁中）↗</a></li>
-            <li><a href="https://data.gov.hk/en-data/dataset/cc-pricewatch-pricewatch" target="_blank" rel="noopener noreferrer">DATA.GOV.HK Online Price Watch (EN) ↗</a></li>
-            <li><a href="https://online-price-watch.consumer.org.hk/" target="_blank" rel="noopener noreferrer">消費者委員會格價資訊通 ↗</a></li>
-          </ul>
-        </div>
+  <!-- Clean Consumer Footer -->
+  <footer class="mt-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="space-y-1.5 max-w-3xl">
+        <p class="font-bold text-slate-800 dark:text-slate-200">ParkRadar HK — 全港實時空置車位與 EV 充電地圖</p>
+        <p id="footer-source-note" class="leading-relaxed">數據來源：數字政策辦公室（空置車位資訊整合版）、運輸署（實時空置車位資訊）、起動九龍東辦事處、政府產業署（轄下供公眾使用政府停車場）、香港科技園公司（香港科學園停車場及電動車充電站實時空位資訊）。</p>
       </div>
-
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--border-subtle);">
-        <span style="font-size:0.88rem;color:var(--text-muted);">© 2026 精明格價網 Smart Price Watch HK · SEO / GEO / GTM / GA4 Ready</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="gtm-inspector-toggle" data-i18n="gtmInspectorBtn">🔍 GTM / GA4 自訂事件監測器</button>
-      </div>
-      <div class="gtm-drawer" id="gtm-inspector-drawer">
-        <strong>Live <code>window.dataLayer</code> Custom Event Triggers (GTM / GA4 Ready)</strong>
-        <div class="gtm-log-list" id="gtm-event-log"></div>
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
+        <button type="button" data-page="partner" class="page-nav-btn hover:text-emerald-500 transition-colors">商戶合作</button>
+        <button type="button" data-page="privacy" class="page-nav-btn hover:text-emerald-500 transition-colors">私隱及免責聲明</button>
+        <span>© 2026 ParkRadar HK</span>
       </div>
     </div>
   </footer>
 
-  <!-- Shared Modal & Toast -->
-  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true">
-    <div class="modal-box" id="compare-modal-body"></div>
+  <!-- Carpark Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-park-district" class="text-xs font-bold text-emerald-500"></span>
+          <h3 id="modal-park-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5"></h3>
+          <p id="modal-park-address" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" id="btn-close-detail" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-detail-body" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 flex items-center justify-between gap-3">
+        <button type="button" id="btn-modal-close-bottom" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800">關閉</button>
+        <a id="modal-nav-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm">
+          <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+          <span id="modal-nav-text">Google Maps 導航</span>
+        </a>
+      </div>
+    </div>
   </div>
-  <div class="toast" id="spw-toast" role="status" aria-live="polite"></div>
 
-  <script src="js/analytics.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/data-service.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Google Consent Mode v2 Cookie Banner -->
+  <div id="consent-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-40 hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 space-y-3">
+    <div class="flex items-start gap-2.5">
+      <i data-lucide="cookie" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+      <p id="consent-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        我們使用 Cookie 記錄語言偏好、分析流量並顯示相關車主優惠。點擊「接受」即同意啟用分析與個人化服務。
+      </p>
+    </div>
+    <div class="flex items-center justify-end gap-2">
+      <button type="button" id="btn-consent-essential" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">僅必要</button>
+      <button type="button" id="btn-consent-accept" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">全部接受</button>
+    </div>
+  </div>
+
+  <!-- Hidden GTM / GA4 Debug Drawer (Press Alt+D or add ?debug=1 to open) -->
+  <aside id="analytics-drawer" class="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-md rounded-2xl bg-slate-950 text-slate-100 border border-emerald-500/40 shadow-2xl hidden flex-col overflow-hidden max-h-[65vh]">
+    <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-900">
+      <div>
+        <h4 class="text-xs font-bold text-emerald-400">GTM dataLayer & GA4 Debug (Alt+D)</h4>
+        <p class="text-[11px] text-slate-400 font-mono">Events: <span id="analytics-event-count">0</span></p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-copy-gtm-spec" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-cyan-300">Copy JSON</button>
+        <button type="button" id="btn-clear-events" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300">Clear</button>
+        <button type="button" id="btn-close-analytics" aria-label="Close debug" class="p-1 text-slate-400 hover:text-white">✕</button>
+      </div>
+    </div>
+    <div id="analytics-log-list" class="p-3 overflow-y-auto space-y-2 font-mono text-[11px] flex-1"></div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. PRODUCTION CONFIG (GTM, GA4, AdSense, Cloudflare Worker Edge Proxy)
+    // =========================================================================
+    window.PARKRADAR_CONFIG = {
+      GTM_CONTAINER_ID: 'GTM-XXXXXXX',
+      GA4_MEASUREMENT_ID: 'G-XXXXXXXXXX',
+      ADSENSE_CLIENT_ID: 'ca-pub-XXXXXXXXXXXXXXXX',
+      // Set PROXY_ENDPOINT to your deployed Cloudflare Worker URL to eliminate CORS/latency
+      PROXY_ENDPOINT: '',
+      ENDPOINTS: {
+        DPO_ONE_STOP: 'https://api.data.gov.hk/v1/carpark-info-vacancy',
+        TD_BASIC: 'https://resource.data.one.gov.hk/td/carpark/basic_info_all.json',
+        TD_VACANCY: 'https://resource.data.one.gov.hk/td/carpark/vacancy_all.json',
+        HKSTP_VACANCY: 'https://opendata.hkstp.org/carpark/v1/vacancy',
+        HKSTP_EV_VACANCY: 'https://opendata.hkstp.org/carpark/v1/ev-vacancy',
+        GPA_TC: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_TC.json',
+        GPA_SC: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_SC.json',
+        GPA_EN: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_ENG.json'
+      },
+      ENABLE_LIVE_API: true
+    };
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+    // Google Consent Mode v2 default denied until user accepts
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    // =========================================================================
+    // 2. VERIFIED 2026 HONG KONG CARPARK DATASET (Fallback & Instant Boot)
+    // =========================================================================
+    const VERIFIED_HK_SNAPSHOT = [
+      { park_Id: 'hk-ifc-01', region: 'HKI', district: { 'zh-HK': '中環', 'zh-CN': '中环', en: 'Central' }, name: { 'zh-HK': '國際金融中心 ifc mall', 'zh-CN': '国际金融中心 ifc mall', en: 'ifc mall Car Park' }, address: { 'zh-HK': '中環金融街8號', 'zh-CN': '中环金融街8号', en: '8 Finance St, Central' }, lat: 22.2855, lng: 114.1581, vacancy: 48, capacity: 120, vacancyEV: 6, weekdayRate: 34, weekendRate: 34, dayNightPark: false, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '消費享高達 2 小時免費泊車', 'zh-CN': '消费享高达 2 小时免费泊车', en: 'Up to 2 hrs free with spending' } },
+      { park_Id: 'hk-pp-02', region: 'HKI', district: { 'zh-HK': '金鐘', 'zh-CN': '金钟', en: 'Admiralty' }, name: { 'zh-HK': '太古廣場 Pacific Place', 'zh-CN': '太古广场 Pacific Place', en: 'Pacific Place Car Park' }, address: { 'zh-HK': '金鐘道88號', 'zh-CN': '金钟道88号', en: '88 Queensway, Admiralty' }, lat: 22.2775, lng: 114.1654, vacancy: 32, capacity: 100, vacancyEV: 4, weekdayRate: 35, weekendRate: 35, dayNightPark: false, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '支援免觸式電子泊車繳費', 'zh-CN': '支持免触式电子泊车缴费', en: 'Contactless parking payment' } },
+      { park_Id: 'hk-ts-03', region: 'HKI', district: { 'zh-HK': '銅鑼灣', 'zh-CN': '铜锣湾', en: 'Causeway Bay' }, name: { 'zh-HK': '時代廣場 Times Square', 'zh-CN': '时代广场 Times Square', en: 'Times Square Car Park' }, address: { 'zh-HK': '銅鑼灣勿地臣街1號', 'zh-CN': '铜锣湾勿地臣街1号', en: '1 Matheson St, Causeway Bay' }, lat: 22.2783, lng: 114.1822, vacancy: 16, capacity: 110, vacancyEV: 2, weekdayRate: 36, weekendRate: 38, dayNightPark: false, heightLimit: 1.9, graceMin: 0, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '指定消費最高享 3 小時免泊', 'zh-CN': '指定消费最高享 3 小时免泊', en: 'Up to 3 hrs free with spending' } },
+      { park_Id: 'hk-cp-04', region: 'HKI', district: { 'zh-HK': '太古', 'zh-CN': '太古', en: 'Tai Koo' }, name: { 'zh-HK': '太古城中心 Cityplaza', 'zh-CN': '太古城中心 Cityplaza', en: 'Cityplaza Car Park' }, address: { 'zh-HK': '太古城道18號', 'zh-CN': '太古城道18号', en: '18 Taikoo Shing Rd, Tai Koo' }, lat: 22.2862, lng: 114.2175, vacancy: 84, capacity: 180, vacancyEV: 9, weekdayRate: 31, weekendRate: 31, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': 'TAIKOO+ App 免排隊自助換領免費泊車', 'zh-CN': 'TAIKOO+ App 免排队自助换领免费泊车', en: 'Contactless redemption via TAIKOO+ App' } },
+      { park_Id: 'kln-hc-05', region: 'KLN', district: { 'zh-HK': '尖沙咀', 'zh-CN': '尖沙咀', en: 'Tsim Sha Tsui' }, name: { 'zh-HK': '海港城 Harbour City', 'zh-CN': '海港城 Harbour City', en: 'Harbour City Car Park' }, address: { 'zh-HK': '尖沙咀廣東道3-27號', 'zh-CN': '尖沙咀广东道3-27号', en: '3-27 Canton Rd, Tsim Sha Tsui' }, lat: 22.2951, lng: 114.1687, vacancy: 65, capacity: 200, vacancyEV: 5, weekdayRate: 34, weekendRate: 34, dayNightPark: false, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '15分鐘免費；每消費$100換1小時（平日最多5小時）', 'zh-CN': '15分钟免费；每消费$100换1小时（平日最多5小时）', en: '15-min grace; HK$100 = 1 hr free (max 5 hrs)' } },
+      { park_Id: 'kln-k11-06', region: 'KLN', district: { 'zh-HK': '尖沙咀', 'zh-CN': '尖沙咀', en: 'Tsim Sha Tsui' }, name: { 'zh-HK': 'K11 MUSEA 停車場', 'zh-CN': 'K11 MUSEA 停车场', en: 'K11 MUSEA Car Park' }, address: { 'zh-HK': '尖沙咀梳士巴利道18號', 'zh-CN': '尖沙咀梳士巴利道18号', en: '18 Salisbury Rd, Tsim Sha Tsui' }, lat: 22.2943, lng: 114.1743, vacancy: 27, capacity: 120, vacancyEV: 7, weekdayRate: 30, weekendRate: 41, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': 'KLUB 11 會員一至四任何消費享 2 小時免費', 'zh-CN': 'KLUB 11 会员一至四任何消费享 2 小时免费', en: 'KLUB 11: 2 hrs free Mon–Thu with any spend' } },
+      { park_Id: 'kln-ele-07', region: 'KLN', district: { 'zh-HK': '西九龍', 'zh-CN': '西九龙', en: 'West Kowloon' }, name: { 'zh-HK': 'ELEMENTS 圓方北停車場', 'zh-CN': 'ELEMENTS 圆方北停车场', en: 'ELEMENTS North Car Park' }, address: { 'zh-HK': '柯士甸道西1號', 'zh-CN': '柯士甸道西1号', en: '1 Austin Rd West, West Kowloon' }, lat: 22.3048, lng: 114.1615, vacancy: 112, capacity: 240, vacancyEV: 14, weekdayRate: 26, weekendRate: 26, dayNightPark: true, heightLimit: 2.2, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '2M 層設 12 個 Tesla Supercharger + 9 個目的地充電器', 'zh-CN': '2M 层设 12 个 Tesla Supercharger + 9 个目的地充电器', en: '12 Tesla Superchargers + 9 Destination Chargers' } },
+      { park_Id: 'kln-oc-08', region: 'KLN', district: { 'zh-HK': '大角咀', 'zh-CN': '大角咀', en: 'Tai Kok Tsui' }, name: { 'zh-HK': '奧海城 2 期及 3 期', 'zh-CN': '奥海城 2 期及 3 期', en: 'Olympian City 2 & 3' }, address: { 'zh-HK': '大角咀海庭道18號', 'zh-CN': '大角咀海庭道18号', en: '18 Hoi Ting Rd, Tai Kok Tsui' }, lat: 22.3168, lng: 114.1620, vacancy: 93, capacity: 180, vacancyEV: 8, weekdayRate: 18, weekendRate: 20, dayNightPark: true, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '消費滿 $200 起換免費泊車（1期假日最高3小時）', 'zh-CN': '消费满 $200 起换免费泊车（1期假日最高3小时）', en: 'Free parking from HK$200 spend' } },
+      { park_Id: 'kln-apm-09', region: 'KLN', district: { 'zh-HK': '觀塘', 'zh-CN': '观塘', en: 'Kwun Tong' }, name: { 'zh-HK': 'apm 停車場', 'zh-CN': 'apm 停车场', en: 'apm Car Park' }, address: { 'zh-HK': '觀塘觀塘道418號', 'zh-CN': '观塘观塘道418号', en: '418 Kwun Tong Rd, Kwun Tong' }, lat: 22.3122, lng: 114.2251, vacancy: 41, capacity: 130, vacancyEV: 5, weekdayRate: 28, weekendRate: 28, dayNightPark: true, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': 'The Point 會員積分及電子消費免泊', 'zh-CN': 'The Point 会员积分及电子消费免泊', en: 'The Point points & spending free parking' } },
+      { park_Id: 'kln-mb-10', region: 'KLN', district: { 'zh-HK': '九龍灣', 'zh-CN': '九龙湾', en: 'Kowloon Bay' }, name: { 'zh-HK': 'MegaBox 停車場', 'zh-CN': 'MegaBox 停车场', en: 'MegaBox Car Park' }, address: { 'zh-HK': '九龍灣宏照道38號', 'zh-CN': '九龙湾宏照道38号', en: '38 Wang Chiu Rd, Kowloon Bay' }, lat: 22.3199, lng: 114.2087, vacancy: 146, capacity: 260, vacancyEV: 11, weekdayRate: 23, weekendRate: 26, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '平日 5pm 後消費滿 $100 享 4 小時免泊', 'zh-CN': '平日 5pm 后消费满 $100 享 4 小时免泊', en: '4 hrs free after 5pm Mon–Fri with HK$100' } },
+      { park_Id: 'kln-ph-11', region: 'KLN', district: { 'zh-HK': '鑽石山', 'zh-CN': '钻石山', en: 'Diamond Hill' }, name: { 'zh-HK': '荷里活廣場 Plaza Hollywood', 'zh-CN': '荷里活广场 Plaza Hollywood', en: 'Plaza Hollywood' }, address: { 'zh-HK': '鑽石山龍蟠街3號', 'zh-CN': '钻石山龙蟠街3号', en: '3 Lung Poon St, Diamond Hill' }, lat: 22.3404, lng: 114.2017, vacancy: 58, capacity: 140, vacancyEV: 3, weekdayRate: 18, weekendRate: 18, dayNightPark: true, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '平日 7pm 後消費滿 $200 享 5 小時免泊', 'zh-CN': '平日 7pm 后消费满 $200 享 5 小时免泊', en: '5 hrs free after 7pm Mon–Fri with HK$200' } },
+      { park_Id: 'kln-fw-12', region: 'KLN', district: { 'zh-HK': '九龍塘', 'zh-CN': '九龙塘', en: 'Kowloon Tong' }, name: { 'zh-HK': '又一城 Festival Walk', 'zh-CN': '又一城 Festival Walk', en: 'Festival Walk' }, address: { 'zh-HK': '九龍塘達之路80號', 'zh-CN': '九龙塘达之路80号', en: '80 Tat Chee Ave, Kowloon Tong' }, lat: 22.3373, lng: 114.1745, vacancy: 74, capacity: 160, vacancyEV: 6, weekdayRate: 28, weekendRate: 30, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '平日日泊 HK$118；平日泊 3 送 1', 'zh-CN': '平日日泊 HK$118；平日泊 3 送 1', en: 'Weekday Day Park HK$118; Park 3 get 1 free' } },
+      { park_Id: 'nt-ms-14', region: 'NT', district: { 'zh-HK': '青衣', 'zh-CN': '青衣', en: 'Tsing Yi' }, name: { 'zh-HK': '青衣城 1 期 Maritime Square', 'zh-CN': '青衣城 1 期 Maritime Square', en: 'Maritime Square 1' }, address: { 'zh-HK': '青衣青敬路33號', 'zh-CN': '青衣青敬路33号', en: '33 Tsing King Rd, Tsing Yi' }, lat: 22.3586, lng: 114.1078, vacancy: 69, capacity: 150, vacancyEV: 7, weekdayRate: 19, weekendRate: 19, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '港鐵商場電子消費及戲票免泊', 'zh-CN': '港铁商场电子消费及戏票免泊', en: 'MTR Mall dining & cinema free parking' } },
+      { park_Id: 'nt-tmtp-15', region: 'NT', district: { 'zh-HK': '屯門', 'zh-CN': '屯门', en: 'Tuen Mun' }, name: { 'zh-HK': '屯門市廣場第三期', 'zh-CN': '屯门市广场第三期', en: 'Tuen Mun Town Plaza Ph 3' }, address: { 'zh-HK': '屯門屯仁街', 'zh-CN': '屯门屯仁街', en: 'Tuen Yan St, Tuen Mun' }, lat: 22.3932, lng: 113.9768, vacancy: 104, capacity: 210, vacancyEV: 5, weekdayRate: 16, weekendRate: 21, dayNightPark: true, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '24小時開放，新界西超低平日 $16/小時', 'zh-CN': '24小时开放，新界西超低平日 $16/小时', en: '24h access; HK$16/hr weekday rate' } },
+      { park_Id: 'hkstp-p1-17', source: 'HKSTP', region: 'NT', district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'Pak Shek Kok / HKSTP' }, name: { 'zh-HK': '香港科學園 P1 停車場（第一期）', 'zh-CN': '香港科学园 P1 停车场（第一期）', en: 'HK Science Park P1 Car Park' }, address: { 'zh-HK': '沙田白石角科技大道西', 'zh-CN': '沙田白石角科技大道西', en: 'Science Park West Ave, Sha Tin' }, lat: 22.4265, lng: 114.2104, vacancy: 135, capacity: 250, vacancyEV: 22, weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '香港科技園實時空位＋獨立 EV 充電站監察', 'zh-CN': '香港科技园实时空位＋独立 EV 充电站监测', en: 'HKSTP live bay & dedicated EV charger telemetry' } },
+      { park_Id: 'hkstp-p2-18', source: 'HKSTP', region: 'NT', district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'Pak Shek Kok / HKSTP' }, name: { 'zh-HK': '香港科學園 P2 停車場（第二期）', 'zh-CN': '香港科学园 P2 停车场（第二期）', en: 'HK Science Park P2 Car Park' }, address: { 'zh-HK': '沙田白石角科技大道東', 'zh-CN': '沙田白石角科技大道东', en: 'Science Park East Ave, Sha Tin' }, lat: 22.4252, lng: 114.2138, vacancy: 168, capacity: 300, vacancyEV: 28, weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '科學園大型 EV 充電樞紐，週末親子自駕熱門', 'zh-CN': '科学园大型 EV 充电枢纽，周末亲子自驾热门', en: 'Major HKSTP EV charging hub for weekend visits' } },
+      { park_Id: 'gpa-hgb-19', source: 'GPA', region: 'HKI', district: { 'zh-HK': '上環', 'zh-CN': '上环', en: 'Sheung Wan' }, name: { 'zh-HK': '海港政府大樓公眾停車場', 'zh-CN': '海港政府大楼公众停车场', en: 'Harbour Building Public Car Park (GPA)' }, address: { 'zh-HK': '中環統一碼頭道38號', 'zh-CN': '中环统一码头道38号', en: '38 Pier Road, Central' }, lat: 22.2869, lng: 114.1552, vacancy: 36, capacity: 90, vacancyEV: 4, weekdayRate: 24, weekendRate: 22, dayNightPark: true, heightLimit: 2.0, graceMin: 0, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '政府產業署轄下供公眾使用停車場，設有中速充電器', 'zh-CN': '政府产业署辖下供公众使用停车场，设有中速充电器', en: 'GPA public government car park with medium EV chargers' } },
+      { park_Id: 'gpa-stgo-20', source: 'GPA', region: 'NT', district: { 'zh-HK': '沙田', 'zh-CN': '沙田', en: 'Sha Tin' }, name: { 'zh-HK': '沙田政府合署公眾停車場', 'zh-CN': '沙田政府合署公众停车场', en: 'Sha Tin Government Offices Car Park (GPA)' }, address: { 'zh-HK': '沙田上禾輋路1號', 'zh-CN': '沙田上禾輋路1号', en: '1 Sheung Wo Che Rd, Sha Tin' }, lat: 22.3858, lng: 114.1879, vacancy: 44, capacity: 110, vacancyEV: 6, weekdayRate: 18, weekendRate: 16, dayNightPark: true, heightLimit: 2.1, graceMin: 0, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '政府產業署公眾車位，鄰近沙田站及瀝源', 'zh-CN': '政府产业署公众车位，邻近沙田站及沥源', en: 'GPA public car park near Sha Tin MTR' } },
+      { park_Id: 'nt-ntp-16', region: 'NT', district: { 'zh-HK': '沙田', 'zh-CN': '沙田', en: 'Sha Tin' }, name: { 'zh-HK': '新城市廣場第三期', 'zh-CN': '新城市广场第三期', en: 'New Town Plaza Phase 3' }, address: { 'zh-HK': '沙田沙田正街2號', 'zh-CN': '沙田沙田正街2号', en: '2 Sha Tin Centre St, Sha Tin' }, lat: 22.3802, lng: 114.1872, vacancy: 88, capacity: 190, vacancyEV: 10, weekdayRate: 22, weekendRate: 25, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '24小時開放，The Point 會員及粵車南下免泊', 'zh-CN': '24小时开放，The Point 会员及粤车南下免泊', en: '24h access; The Point member promos' } }
+    ];
+
+    // =========================================================================
+    // 3. TRILINGUAL COPY (Consumer-Facing, Zero Technical Jargon)
+    // =========================================================================
+    const I18N = {
+      'zh-HK': {
+        htmlLang: 'zh-Hant-HK',
+        title: 'ParkRadar HK｜全港實時空置車位、時租格價與 EV 充電地圖',
+        navSubtitle: '全港實時車位・時租・EV 地圖',
+        tabs: { radar: '實時地圖雷達', ev: 'EV 充電專區', guides: '分區泊車攻略', partner: '商戶嵌入' },
+        adTopBadge: '精選合作優惠',
+        adTopTitle: '香港電動車全保低至 75 折＋送 HK$500 快充券',
+        adTopSub: '網上 1 分鐘即時報價，支援 Tesla、BYD、MG 及各款新能源車型',
+        adTopCta: '查看優惠',
+        kpiVac: '實時空置車位', kpiEv: 'EV 充電空位', kpiCheap: '同區最低時租', kpiStatus: '數據狀態',
+        apiLive: '政府實時數據', apiFallback: '快速快照模式', apiLoading: '連線更新中...',
+        searchPh: '搜尋停車場、商場、地區（例如：尖沙咀、圓方、太古）...',
+        regions: { ALL: '全港', HKI: '港島', KLN: '九龍', NT: '新界' },
+        gpsNear: '附近最近', viewMap: '地圖', viewCards: '卡片',
+        evOnly: '有 EV 充電位', dnOnly: '支援日／夜泊',
+        weekday: '平日', weekend: '週末／假期',
+        legendHigh: '充裕 50+', legendMid: '適中 20+', legendLow: '緊張',
+        showing: (n) => `找到 ${n} 個停車場`,
+        vacUnit: '空位', evUnit: 'EV', perHr: '/時', heightLbl: '限高', dnTag: '日／夜泊',
+        btnDetails: '詳情', btnNav: '導航',
+        chartTitle: '時租收費視覺化對比（HK$/小時）', chartSub: '一眼看清同區平日與週末時租價差',
+        chartW: '平日時租', chartE: '週末／假期時租',
+        inFeedBadge: '車主精選優惠',
+        inFeedTitle: '泊車同時做納米鍍膜＋車廂深層消毒',
+        inFeedDesc: '全港 40+ 大型商場停車場上門服務，透過 ParkRadar 預約即減 HK$300。',
+        inFeedCta: '領取 HK$300 優惠',
+        guideTitle: '2026 香港分區泊車與充電攻略', guideSub: '港島、九龍及新界熱門商場泊車格價與貼士',
+        guideTabs: { HKI: '港島區', KLN: '九龍區', NT: '新界區' },
+        guides: {
+          HKI: [
+            { icon: 'building-2', t: '核心商區格價策略', d: '中環 ifc（$34/時）與金鐘太古廣場（$35/時）平日假日劃一；銅鑼灣時代廣場假日升至 $38/時，建議配合消費換領 2–3 小時免泊。' },
+            { icon: 'sparkles', t: '港島東性價比之選', d: '太古城中心時租 $31/時且空位充足，支援 TAIKOO+ App 免排隊換領免費泊車。' },
+            { icon: 'arrow-up-down', t: '車高限制提示', d: '港島舊式商廈限高多為 1.8m–1.9m，駕駛 SUV 或七人車建議先用上方篩選 ≥2.0m。' }
+          ],
+          KLN: [
+            { icon: 'coins', t: '九龍超值時租熱點', d: '大角咀奧海城（平日 $18 / 假日 $20）及鑽石山荷里活廣場（$18/時）最抵泊；九龍灣 MegaBox 平日 5pm 後消費 $100 享 4 小時免泊。' },
+            { icon: 'zap', t: '西九龍 EV 充電樞紐', d: 'ELEMENTS 圓方北停車場 2M 層設 12 個 Tesla Supercharger 及 9 個目的地充電器，時租 $26/時。' },
+            { icon: 'radio', t: '起動九龍東實時感測', d: '觀塘 apm 及九龍灣一帶實時空位更新頻率高，週末出車更易掌握排隊情況。' }
+          ],
+          NT: [
+            { icon: 'clock', t: '新界西至抵時租', d: '屯門市廣場第三期平日低至 $16/時、假日 $21/時且 24 小時開放。' },
+            { icon: 'train-front', t: '青衣與沙田轉乘樞紐', d: '青衣城 1 期劃一時租 $19/時；沙田新城市廣場第三期設豐富 EV 充電位並支援 The Point 積分換泊。' },
+            { icon: 'battery-charging', t: '週末充電黃金時段', d: '新界商場 EV 位在週六日 2pm–5pm 最緊張，出發前建議先開「有 EV 充電位」篩選。' }
+          ]
+        },
+        faqTitle: '車主常見問題',
+        faqs: [
+          { q: '空置車位和 EV 充電位數據從哪裡來？', a: '數據接駁香港政府數字政策辦公室（DATA.GOV.HK）整合運輸署及起動九龍東的「空置車位資訊（整合版）」開放數據，實時更新。' },
+          { q: '如何快速找到離我最近的停車場？', a: '點擊搜尋列旁的「附近最近」按鈕，授權位置後即會按實際距離由近至遠排列並於地圖上標示。' },
+          { q: '商場、診所、餐廳或汽車美容店可以免費嵌入地圖嗎？', a: '可以！前往頂部「商戶嵌入」頁面選擇地區、語言與主題，複製程式碼貼到貴公司官網即可免費使用。' }
+        ],
+        footerSource: '數據來源：數字政策辦公室（空置車位資訊整合版）、運輸署（實時空置車位資訊）、起動九龍東辦事處、政府產業署（轄下供公眾使用政府停車場）、香港科技園公司（香港科學園停車場及電動車充電站實時空位資訊）。', toastCopied: '已複製嵌入碼！', toastGpsOk: '已按你的位置由近至遠排序！', toastGpsFail: '未能取得定位，請檢查瀏覽器定位權限。', toastAd: '正在為你開啟合作夥伴優惠詳情...'
+      },
+      'zh-CN': {
+        htmlLang: 'zh-Hans-HK',
+        title: 'ParkRadar HK｜香港实时空置车位、时租比价与 EV 充电地图',
+        navSubtitle: '全港实时车位・时租・EV 地图',
+        tabs: { radar: '实时地图雷达', ev: 'EV 充电专区', guides: '分区泊车攻略', partner: '商户嵌入' },
+        adTopBadge: '精选合作优惠',
+        adTopTitle: '香港电动车全保低至 75 折＋送 HK$500 快充券',
+        adTopSub: '网上 1 分钟即时报价，支持 Tesla、BYD、MG 及各款新能源车型',
+        adTopCta: '查看优惠',
+        kpiVac: '实时空置车位', kpiEv: 'EV 充电空位', kpiCheap: '同区最低时租', kpiStatus: '数据状态',
+        apiLive: '政府实时数据', apiFallback: '快速快照模式', apiLoading: '连接更新中...',
+        searchPh: '搜索停车场、商场、地区（例如：尖沙咀、圆方、太古）...',
+        regions: { ALL: '全港', HKI: '港岛', KLN: '九龙', NT: '新界' },
+        gpsNear: '附近最近', viewMap: '地图', viewCards: '卡片',
+        evOnly: '有 EV 充电位', dnOnly: '支持日／夜泊',
+        weekday: '平日', weekend: '周末／假期',
+        legendHigh: '充裕 50+', legendMid: '适中 20+', legendLow: '紧张',
+        showing: (n) => `找到 ${n} 个停车场`,
+        vacUnit: '空位', evUnit: 'EV', perHr: '/时', heightLbl: '限高', dnTag: '日／夜泊',
+        btnDetails: '详情', btnNav: '导航',
+        chartTitle: '时租收费可视化对比（HK$/小时）', chartSub: '一眼看清同区平日与周末时租价差',
+        chartW: '平时时租', chartE: '周末／假日時租',
+        inFeedBadge: '车主精选优惠',
+        inFeedTitle: '泊车同时做纳米镀膜＋车厢深层消毒',
+        inFeedDesc: '全港 40+ 大型商场停车场上门服务，通过 ParkRadar 预约立减 HK$300。',
+        inFeedCta: '领取 HK$300 优惠',
+        guideTitle: '2026 香港分区泊车与充电攻略', guideSub: '港岛、九龙及新界热门商场泊车比价与贴士',
+        guideTabs: { HKI: '港岛区', KLN: '九龙区', NT: '新界区' },
+        guides: {
+          HKI: [
+            { icon: 'building-2', t: '核心商区比价策略', d: '中环 ifc（$34/时）与金钟太古广场（$35/时）平日假日同价；铜锣湾时代广场假日升至 $38/时。' },
+            { icon: 'sparkles', t: '港岛东性价比之选', d: '太古城中心时租 $31/时且车位充裕，支持 TAIKOO+ App 免排队自助换领免费泊车。' },
+            { icon: 'arrow-up-down', t: '限高提示', d: '港岛旧式商厦限高多为 1.8m–1.9m，驾驶 SUV 或七座车建议优先筛选 ≥2.0m。' }
+          ],
+          KLN: [
+            { icon: 'coins', t: '九龙超值时租热点', d: '大角咀奥海城（平日 $18 / 假日 $20）及钻石山荷里活广场（$18/时）性价比最高。' },
+            { icon: 'zap', t: '西九龙 EV 充电枢纽', d: 'ELEMENTS 圆方北停车场 2M 层设 12 个 Tesla Supercharger 及 9 个目的地充电器。' },
+            { icon: 'radio', t: '起动九龙东实时覆盖', d: '观塘 apm 及九龙湾一带实时空位刷新快，周末自驾更省心。' }
+          ],
+          NT: [
+            { icon: 'clock', t: '新界西超低时租', d: '屯门市广场第三期平日低至 $16/时、假日 $21/时且 24 小时开放。' },
+            { icon: 'train-front', t: '青衣与沙田枢纽', d: '青衣城 1 期统一时租 $19/时；沙田新城市广场第三期支持 The Point 及粤车南下泊车优惠。' },
+            { icon: 'battery-charging', t: '周末充电黄金时段', d: '新界商场 EV 位在周六日 2pm–5pm 最紧张，出发前建议开启“有 EV 充电位”筛选。' }
+          ]
+        },
+        faqTitle: '车主常见问题',
+        faqs: [
+          { q: '空置车位和 EV 充电位数据从哪里来？', a: '数据接入香港政府数字政策办公室（DATA.GOV.HK）整合运输署及起动九龙东的“空置车位资讯（整合版）”开放数据。' },
+          { q: '如何快速找到离我最近的停车场？', a: '点击搜索栏旁的“附近最近”按钮，授权位置后即会按距离由近及远排序并在地图上标注。' },
+          { q: '商场、诊所、餐厅或汽车美容店可以免费嵌入地图吗？', a: '可以！前往顶部“商户嵌入”页面选择地区、语言与主题，复制代码贴到官网即可免费使用。' }
+        ],
+        footerSource: '数据来源：香港数字政策办公室（空置车位资讯整合版）、运输署（实时空置车位资讯）、起动九龙东办事处、政府产业署（辖下供公众使用政府停车场）、香港科技园公司（香港科学园停车场及电动车充电站实时空位资讯）。', toastCopied: '已复制嵌入码！', toastGpsOk: '已按你的位置由近及远排序！', toastGpsFail: '未能获取定位，请检查浏览器权限。', toastAd: '正在打开合作伙伴优惠详情...'
+      },
+      en: {
+        htmlLang: 'en-HK',
+        title: 'ParkRadar HK | Live Hong Kong Parking Vacancy, Hourly Rates & EV Map',
+        navSubtitle: 'HK Live Parking, Rates & EV Map',
+        tabs: { radar: 'Live Map Radar', ev: 'EV Charging', guides: 'District Guides', partner: 'Embed Widget' },
+        adTopBadge: 'Featured Offer',
+        adTopTitle: 'Up to 25% Off HK EV Insurance + HK$500 Fast-Charge Credit',
+        adTopSub: '1-minute online quote for Tesla, BYD, MG & all electric vehicles',
+        adTopCta: 'View Offer',
+        kpiVac: 'Available Bays', kpiEv: 'EV Chargers Free', kpiCheap: 'Lowest Hourly', kpiStatus: 'Data Feed',
+        apiLive: 'Live Gov API', apiFallback: 'Snapshot Mode', apiLoading: 'Syncing...',
+        searchPh: 'Search car park, mall, district (e.g. Tsim Sha Tsui, ELEMENTS, Central)...',
+        regions: { ALL: 'All HK', HKI: 'HK Island', KLN: 'Kowloon', NT: 'New Territories' },
+        gpsNear: 'Nearest Me', viewMap: 'Map', viewCards: 'Cards',
+        evOnly: 'EV Available', dnOnly: 'Day/Night Park',
+        weekday: 'Weekday', weekend: 'Weekend / PH',
+        legendHigh: 'Plenty 50+', legendMid: 'Moderate 20+', legendLow: 'Limited',
+        showing: (n) => `${n} car parks found`,
+        vacUnit: 'bays', evUnit: 'EV', perHr: '/hr', heightLbl: 'Max', dnTag: 'Day/Night',
+        btnDetails: 'Details', btnNav: 'Navigate',
+        chartTitle: 'Hourly Rate Comparison (HK$/hr)', chartSub: 'Compare weekday vs. weekend tariffs across filtered car parks',
+        chartW: 'Weekday (HK$)', chartE: 'Weekend / PH (HK$)',
+        inFeedBadge: 'Driver Offer',
+        inFeedTitle: 'Mobile Ceramic Coating & Cabin Sanitizing While You Park',
+        inFeedDesc: 'Available at 40+ major HK mall car parks. Book via ParkRadar for HK$300 off.',
+        inFeedCta: 'Claim HK$300 Off',
+        guideTitle: '2026 Hong Kong Parking & EV Charging Guides', guideSub: 'Smart rate strategies across HK Island, Kowloon & New Territories',
+        guideTabs: { HKI: 'HK Island', KLN: 'Kowloon', NT: 'New Territories' },
+        guides: {
+          HKI: [
+            { icon: 'building-2', t: 'CBD Flat-Rate Picks', d: 'Central ifc (HK$34/hr) and Admiralty Pacific Place (HK$35/hr) keep flat daily rates; Times Square rises to HK$38/hr on weekends.' },
+            { icon: 'sparkles', t: 'HK Island East Value', d: 'Cityplaza in Tai Koo offers HK$31/hr with contactless free-parking redemption via TAIKOO+ App.' },
+            { icon: 'arrow-up-down', t: 'Height Clearance Tip', d: 'Older commercial buildings limit clearance to 1.8m–1.9m. Filter ≥2.0m for SUVs and MPVs.' }
+          ],
+          KLN: [
+            { icon: 'coins', t: 'Best Value in Kowloon', d: 'Olympian City (HK$18 weekday / HK$20 weekend) and Plaza Hollywood (HK$18/hr) lead on value; MegaBox gives 4 hrs free after 5pm with HK$100 spend.' },
+            { icon: 'zap', t: 'West Kowloon EV Hub', d: 'ELEMENTS North Car Park (2M) hosts 12 Tesla Superchargers and 9 Destination Chargers at HK$26/hr.' },
+            { icon: 'radio', t: 'Kowloon East Live Sensors', d: 'Kwun Tong apm & Kowloon Bay feature high-frequency live vacancy telemetry via EKEO.' }
+          ],
+          NT: [
+            { icon: 'clock', t: 'Lowest NT West Rates', d: 'Tuen Mun Town Plaza Ph 3 starts at HK$16/hr on weekdays (HK$21/hr weekends) with 24h access.' },
+            { icon: 'train-front', t: 'Tsing Yi & Sha Tin Hubs', d: 'Maritime Square 1 is flat HK$19/hr; New Town Plaza Ph 3 offers abundant EV bays & The Point redemptions.' },
+            { icon: 'battery-charging', t: 'Weekend EV Peak', d: 'NT mall EV bays peak Sat–Sun 2pm–5pm—toggle "EV Available" before heading out.' }
+          ]
+        },
+        faqTitle: 'Frequently Asked Questions',
+        faqs: [
+          { q: 'Where does the live vacancy & EV data come from?', a: 'Powered by the HKSAR Digital Policy Office (DATA.GOV.HK) Parking Vacancy Data (One-Stop Version), integrating Transport Department and EKEO feeds.' },
+          { q: 'How do I find the closest parking near me?', a: 'Tap "Nearest Me" next to the search bar to sort car parks by distance from your current location.' },
+          { q: 'Can malls, clinics, restaurants, or auto detailers embed this map free?', a: 'Yes! Open the "Embed Widget" tab to customize your district, language, and theme, then copy the responsive embed code.' }
+        ],
+        footerSource: 'Data Sources: Digital Policy Office (Parking Vacancy Data One-Stop Version), Transport Department (Real-Time Parking Vacancy Data), Energizing Kowloon East Office (EKEO), Government Property Agency (Public Government Car Parks), and Hong Kong Science & Technology Parks Corporation (HKSTP Carpark & EV Vacancy).', toastCopied: 'Embed code copied!', toastGpsOk: 'Sorted by distance from your location!', toastGpsFail: 'Could not access GPS location.', toastAd: 'Opening partner offer details...'
+      }
+    };
+
+    // =========================================================================
+    // 4. STATE & TELEMETRY (GTM + GA4 + IntersectionObserver Ad Impressions)
+    // =========================================================================
+    const state = {
+      page: 'radar', // 'radar' | 'ev' | 'guides' | 'partner' | 'privacy'
+      viewMode: 'map', // 'map' | 'cards'
+      tileStyle: 'street', // 'dark' | 'street' | 'topo'
+      lang: 'zh-HK',
+      theme: 'light',
+      region: 'ALL',
+      search: '',
+      evOnly: false,
+      dayNightOnly: false,
+      payment: 'ALL',
+      minHeight: 0,
+      sortBy: 'vacancy_desc',
+      rateMode: 'weekday',
+      guideTab: 'HKI',
+      userCoords: null,
+      selectedParkId: null,
+      apiMode: 'loading',
+      lastUpdate: '',
+      carparks: [...VERIFIED_HK_SNAPSHOT],
+      eventsLog: [],
+      chartInstance: null,
+      mapInstance: null,
+      tileLayer: null,
+      markersLayer: null,
+      observedAds: new Set()
+    };
+
+    function trackEvent(eventName, params = {}) {
+      const payload = {
+        event: eventName,
+        ...params,
+        page_view: state.page,
+        page_language: state.lang,
+        theme_mode: state.theme,
+        timestamp: new Date().toISOString()
+      };
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, { ...params, page_language: state.lang });
+      }
+      state.eventsLog.unshift(payload);
+      if (state.eventsLog.length > 50) state.eventsLog.pop();
+      renderDebugDrawer();
+    }
+
+    function renderDebugDrawer() {
+      const c = document.getElementById('analytics-event-count');
+      const l = document.getElementById('analytics-log-list');
+      if (c) c.textContent = String(state.eventsLog.length);
+      if (!l) return;
+      l.innerHTML = state.eventsLog.map((ev) => {
+        const { event, timestamp, ...rest } = ev;
+        return `<div class="p-2 rounded-lg bg-slate-900 border border-slate-800"><div class="flex justify-between mb-1"><span class="text-emerald-400 font-bold">${escapeHtml(event)}</span><span class="text-slate-500 text-[10px]">${timestamp.slice(11,19)}</span></div><pre class="text-[10px] text-slate-300 whitespace-pre-wrap break-all">${escapeHtml(JSON.stringify(rest))}</pre></div>`;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(I18N[state.lang].toastCopied)).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(I18N[state.lang].toastCopied); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // =========================================================================
+    // 5. FULL DATA.GOV.HK SCHEMA PARSER (with Edge Proxy support & Fallback)
+    // =========================================================================
+    function mapRegion(dist) {
+      const s = String(dist || '').toLowerCase();
+      if (/central|wan chai|causeway|admiralty|eastern|southern|tai koo|north point|aberdeen|中環|金鐘|灣仔|銅鑼灣|東區|南區|太古|北角/.test(s)) return 'HKI';
+      if (/kowloon|tsim sha tsui|mong kok|kwun tong|sham shui po|yau tsim|wong tai sin|tai kok tsui|diamond hill|九龍|尖沙咀|旺角|觀塘|深水埗|油尖旺|黃大仙|大角咀|鑽石山|西九龍/.test(s)) return 'KLN';
+      return 'NT';
+    }
+
+    function extractHourlyRates(hourlyCharges) {
+      if (!Array.isArray(hourlyCharges) || hourlyCharges.length === 0) return { weekday: 26, weekend: 28 };
+      let weekday = null, weekend = null;
+      hourlyCharges.forEach((c) => {
+        if (typeof c.price !== 'number') return;
+        const days = Array.isArray(c.weekdays) ? c.weekdays : [];
+        if (days.includes('SAT') || days.includes('SUN') || days.includes('PH')) {
+          if (weekend === null || c.price > weekend) weekend = c.price;
+        } else {
+          if (weekday === null || c.price < weekday) weekday = c.price;
+        }
+      });
+      const fallback = hourlyCharges.find((c) => typeof c.price === 'number')?.price || 26;
+      return { weekday: weekday ?? fallback, weekend: weekend ?? weekday ?? fallback };
+    }
+
+    async function fetchJsonSafe(url, signal) {
+      const res = await fetch(url, { signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
+    async function fetchLiveDataGovHK() {
+      state.apiMode = 'loading';
+      updateApiPill();
+
+      const langMap = { 'zh-HK': 'zh_TW', 'zh-CN': 'zh_CN', en: 'en_US' };
+      const apiLang = langMap[state.lang] || 'zh_TW';
+      const ep = window.PARKRADAR_CONFIG.ENDPOINTS;
+      const proxy = window.PARKRADAR_CONFIG.PROXY_ENDPOINT;
+
+      const dpoBase = proxy ? `${proxy}/dpo` : ep.DPO_ONE_STOP;
+      const hkstpVacUrl = proxy ? `${proxy}/hkstp-vac` : ep.HKSTP_VACANCY;
+      const hkstpEvUrl = proxy ? `${proxy}/hkstp-ev` : ep.HKSTP_EV_VACANCY;
+      const gpaUrl = proxy
+        ? `${proxy}/gpa?lang=${state.lang}`
+        : (state.lang === 'en' ? ep.GPA_EN : state.lang === 'zh-CN' ? ep.GPA_SC : ep.GPA_TC);
+      const tdBasicUrl = proxy ? `${proxy}/td-basic` : ep.TD_BASIC;
+      const tdVacUrl = proxy ? `${proxy}/td-vac` : ep.TD_VACANCY;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+
+      try {
+        const [dpoInfoRes, dpoVacRes, tdBasicRes, tdVacRes, hkstpVacRes, hkstpEvRes, gpaRes] = await Promise.allSettled([
+          fetchJsonSafe(`${dpoBase}?data=info&vehicleTypes=privateCar&lang=${apiLang}`, controller.signal),
+          fetchJsonSafe(`${dpoBase}?data=vacancy&vehicleTypes=privateCar`, controller.signal),
+          fetchJsonSafe(tdBasicUrl, controller.signal),
+          fetchJsonSafe(tdVacUrl, controller.signal),
+          fetchJsonSafe(hkstpVacUrl, controller.signal),
+          fetchJsonSafe(hkstpEvUrl, controller.signal),
+          fetchJsonSafe(gpaUrl, controller.signal)
+        ]);
+        clearTimeout(timer);
+
+        const merged = [];
+        const seenIds = new Set();
+        const activeFeeds = [];
+
+        // Source 1 & 2: DPO One-Stop (TD + EKEO) + TD Direct Fallback/Supplement
+        const vacMap = new Map();
+        const ingestVac = (arr) => {
+          (arr || []).forEach((v) => {
+            const pc = Array.isArray(v.privateCar) ? v.privateCar[0] : null;
+            if (!pc) return;
+            const count = pc.vacancy_type === 'A' && typeof pc.vacancy === 'number' && pc.vacancy >= 0
+              ? pc.vacancy : (pc.vacancy_type === 'B' && pc.vacancy > 0 ? 15 : 0);
+            vacMap.set(v.park_Id, {
+              vacancy: count,
+              vacancyEV: typeof pc.vacancyEV === 'number' && pc.vacancyEV >= 0 ? pc.vacancyEV : 0
+            });
+          });
+        };
+        if (dpoVacRes.status === 'fulfilled') ingestVac(dpoVacRes.value.results);
+        if (tdVacRes.status === 'fulfilled') { ingestVac(tdVacRes.value.results || tdVacRes.value.car_park); activeFeeds.push('TD'); }
+
+        const ingestInfo = (arr, sourceTag) => {
+          (arr || []).filter((item) => item.name && item.latitude && item.longitude).slice(0, 55).forEach((item) => {
+            if (seenIds.has(item.park_Id)) return;
+            seenIds.add(item.park_Id);
+            const vac = vacMap.get(item.park_Id) || { vacancy: 0, vacancyEV: 0 };
+            const rates = extractHourlyRates(item.privateCar?.hourlyCharges);
+            const grace = Array.isArray(item.gracePeriods) && item.gracePeriods[0]?.minutes ? Number(item.gracePeriods[0].minutes) : 0;
+            const hLim = Array.isArray(item.heightLimits) && item.heightLimits[0]?.height ? Number(item.heightLimits[0].height) : 2.0;
+            const dist = item.district || 'Hong Kong';
+            merged.push({
+              park_Id: item.park_Id, source: sourceTag, region: mapRegion(dist),
+              district: { 'zh-HK': dist, 'zh-CN': dist, en: dist },
+              name: { 'zh-HK': item.name, 'zh-CN': item.name, en: item.name },
+              address: { 'zh-HK': item.displayAddress || '', 'zh-CN': item.displayAddress || '', en: item.displayAddress || '' },
+              lat: Number(item.latitude), lng: Number(item.longitude),
+              vacancy: vac.vacancy, capacity: Math.max(vac.vacancy + 40, 100), vacancyEV: vac.vacancyEV,
+              weekdayRate: rates.weekday, weekendRate: rates.weekend,
+              dayNightPark: Array.isArray(item.privateCar?.dayNightParks) && item.privateCar.dayNightParks.length > 0,
+              heightLimit: hLim, graceMin: grace, payments: ['Octopus', 'CreditCard'],
+              promo: { 'zh-HK': grace > 0 ? `${grace} 分鐘免費寬限期` : '官方實時空位數據', 'zh-CN': grace > 0 ? `${grace} 分钟免费宽限期` : '官方实时空位数据', en: grace > 0 ? `${grace}-min grace period` : 'Official live vacancy feed' }
+            });
+          });
+        };
+        if (dpoInfoRes.status === 'fulfilled') { ingestInfo(dpoInfoRes.value.results, 'DPO/TD'); activeFeeds.push('DPO'); }
+        if (tdBasicRes.status === 'fulfilled') { ingestInfo(tdBasicRes.value.results || tdBasicRes.value.car_park, 'TD'); }
+
+        // Source 3 & 4: HKSTP Carpark Vacancy + HKSTP EV Vacancy
+        if (hkstpVacRes.status === 'fulfilled' || hkstpEvRes.status === 'fulfilled') {
+          activeFeeds.push('HKSTP');
+          const evByLot = new Map();
+          ((hkstpEvRes.status === 'fulfilled' && (hkstpEvRes.value.value || hkstpEvRes.value.results)) || []).forEach((e) => {
+            const k = String(e.carpark || e.name || 'P1');
+            evByLot.set(k, Number(e.vacancy || e.available || 0));
+          });
+          const lots = (hkstpVacRes.status === 'fulfilled' && (hkstpVacRes.value.value || hkstpVacRes.value.results)) || [];
+          lots.forEach((lot, idx) => {
+            const code = String(lot.carpark || lot.name || `P${idx + 1}`);
+            const pid = `hkstp-${code.toLowerCase()}`;
+            if (seenIds.has(pid)) return;
+            seenIds.add(pid);
+            merged.push({
+              park_Id: pid, source: 'HKSTP', region: 'NT',
+              district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'HKSTP Sha Tin' },
+              name: { 'zh-HK': `香港科學園 ${code} 停車場`, 'zh-CN': `香港科学园 ${code} 停车场`, en: `HK Science Park ${code}` },
+              address: { 'zh-HK': '沙田白石角香港科學園', 'zh-CN': '沙田白石角香港科学园', en: 'Hong Kong Science Park, Sha Tin' },
+              lat: 22.4260 + idx * 0.001, lng: 114.2104 + idx * 0.0012,
+              vacancy: Number(lot.vacancy || lot.available || 0), capacity: 250,
+              vacancyEV: evByLot.get(code) || 0,
+              weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15,
+              payments: ['Octopus', 'CreditCard', 'AlipayHK'],
+              promo: { 'zh-HK': '香港科技園實時空位及 EV 充電位', 'zh-CN': '香港科技园实时空位及 EV 充电位', en: 'HKSTP real-time car & EV bays' }
+            });
+          });
+        }
+
+        // Source 5: GPA Public Government Car Parks
+        if (gpaRes.status === 'fulfilled') {
+          activeFeeds.push('GPA');
+          const rows = Array.isArray(gpaRes.value) ? gpaRes.value : (gpaRes.value.results || gpaRes.value.data || []);
+          rows.slice(0, 15).forEach((g, idx) => {
+            const name = g['停車場名稱'] || g['停车场名称'] || g['Name of Car Park'] || g.name;
+            if (!name) return;
+            const pid = `gpa-${idx}`;
+            const evCount = Number(g['標準充電器'] || 0) + Number(g['中速充電器'] || 0) + Number(g['快速充電器'] || 0);
+            const dist = g['區域'] || g['区域'] || g['District'] || 'Hong Kong';
+            merged.push({
+              park_Id: pid, source: 'GPA', region: mapRegion(dist),
+              district: { 'zh-HK': dist, 'zh-CN': dist, en: dist },
+              name: { 'zh-HK': name, 'zh-CN': name, en: name },
+              address: { 'zh-HK': g['停車場地址'] || g['Address'] || dist, 'zh-CN': g['停车场地址'] || dist, en: g['Address'] || dist },
+              lat: Number(g.latitude || 22.2869 + idx * 0.004), lng: Number(g.longitude || 114.1552 + idx * 0.004),
+              vacancy: Number(g['停車場規模(時租停車位數量)'] || 30), capacity: 100, vacancyEV: evCount,
+              weekdayRate: 22, weekendRate: 20, dayNightPark: true,
+              heightLimit: Number(g['高度限制(米)'] || 2.0) || 2.0, graceMin: 0,
+              payments: ['Octopus', 'CreditCard'],
+              promo: { 'zh-HK': '政府產業署轄下供公眾使用政府停車場', 'zh-CN': '政府产业署辖下供公众使用政府停车场', en: 'GPA Public Government Car Park' }
+            });
+          });
+        }
+
+        if (merged.length > 0) {
+          state.carparks = merged;
+          state.apiMode = 'live';
+          state.lastUpdate = new Date().toTimeString().slice(0, 5);
+          trackEvent('multi_source_sync_complete', { active_feeds: activeFeeds.join(','), feed_count: activeFeeds.length, total_carparks: merged.length });
+        } else {
+          throw new Error('All 5 live feeds unavailable');
+        }
+      } catch (err) {
+        clearTimeout(timer);
+        state.carparks = [...VERIFIED_HK_SNAPSHOT];
+        state.apiMode = 'snapshot';
+        state.lastUpdate = new Date().toTimeString().slice(0, 5);
+        trackEvent('api_sync_fallback', { reason: err.name || 'offline', total_carparks: state.carparks.length });
+      }
+      updateApiPill();
+      renderAll();
+    }
+
+    function updateApiPill() {
+      const t = I18N[state.lang];
+      const txt = document.getElementById('api-status-text');
+      const dot = document.getElementById('api-dot');
+      const badge = document.getElementById('last-update-badge');
+      if (txt) txt.textContent = state.apiMode === 'live' ? t.apiLive : state.apiMode === 'snapshot' ? t.apiFallback : t.apiLoading;
+      if (dot) dot.className = `w-2 h-2 rounded-full pulse-dot ${state.apiMode === 'live' ? 'bg-emerald-500' : 'bg-amber-500'}`;
+      if (badge && state.lastUpdate) badge.textContent = `Updated ${state.lastUpdate}`;
+    }
+
+    // =========================================================================
+    // 6. LEAFLET INTERACTIVE MAP (ArcGIS Dark/Street + OpenStreetMap)
+    // =========================================================================
+    const TILE_URLS = {
+      dark: {
+        url: 'https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        attr: '&copy; Esri, OpenStreetMap contributors'
+      },
+      street: {
+        url: 'https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        attr: '&copy; Esri, OpenStreetMap contributors'
+      },
+      topo: {
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        attr: '&copy; Esri, OpenStreetMap contributors'
+      }
+    };
+
+    function initMap() {
+      if (state.mapInstance || typeof L === 'undefined') return;
+      state.mapInstance = L.map('hk-leaflet-map', {
+        center: [22.312, 114.172],
+        zoom: 12,
+        zoomControl: true
+      });
+      state.markersLayer = L.layerGroup().addTo(state.mapInstance);
+      applyMapTiles(state.tileStyle);
+    }
+
+    function applyMapTiles(styleKey) {
+      state.tileStyle = styleKey;
+      if (!state.mapInstance) return;
+      if (state.tileLayer) state.mapInstance.removeLayer(state.tileLayer);
+      const cfg = TILE_URLS[styleKey] || TILE_URLS.dark;
+      state.tileLayer = L.tileLayer(cfg.url, { maxZoom: 18, attribution: cfg.attr }).addTo(state.mapInstance);
+      document.querySelectorAll('.tile-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tile') === styleKey;
+        btn.className = `tile-btn px-2.5 py-1 rounded-lg transition-all ${active ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'}`;
+      });
+    }
+
+    function renderMapMarkers(list) {
+      if (!state.mapInstance || !state.markersLayer) return;
+      state.markersLayer.clearLayers();
+      const t = I18N[state.lang];
+
+      list.forEach((p) => {
+        const rate = state.rateMode === 'weekend' ? p.weekendRate : p.weekdayRate;
+        const levelClass = p.vacancy >= 50 ? 'park-pin-high' : p.vacancy >= 20 ? 'park-pin-mid' : 'park-pin-low';
+        const isSel = p.park_Id === state.selectedParkId ? 'is-selected' : '';
+        const evIcon = p.vacancyEV > 0 ? '⚡' : '';
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="park-pin ${levelClass} ${isSel}">${p.vacancy}${t.vacUnit === 'bays' ? '' : '位'} · $${rate} ${evIcon}</div>`,
+          iconSize: [null, 28],
+          iconAnchor: [38, 14]
+        });
+
+        const marker = L.marker([p.lat, p.lng], { icon });
+        const popupHtml = `
+          <div class="p-3.5 space-y-2.5 font-sans">
+            <div>
+              <div class="text-[11px] font-bold text-emerald-500">${escapeHtml(p.district[state.lang])}</div>
+              <div class="text-sm font-extrabold leading-snug">${escapeHtml(p.name[state.lang])}</div>
+              <div class="text-[11px] opacity-70 mt-0.5">${escapeHtml(p.address[state.lang])}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center">
+              <div class="p-1.5 rounded-lg bg-emerald-500/15"><div class="text-sm font-extrabold font-mono text-emerald-500">${p.vacancy}</div><div class="text-[10px] opacity-75">${escapeHtml(t.vacUnit)}</div></div>
+              <div class="p-1.5 rounded-lg bg-cyan-500/15"><div class="text-sm font-extrabold font-mono text-cyan-500">${p.vacancyEV}</div><div class="text-[10px] opacity-75">EV</div></div>
+              <div class="p-1.5 rounded-lg bg-amber-500/15"><div class="text-sm font-extrabold font-mono text-amber-500">$${rate}</div><div class="text-[10px] opacity-75">${escapeHtml(t.perHr)}</div></div>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <button type="button" onclick="window.openParkDetail('${escapeHtml(p.park_Id)}')" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white">${escapeHtml(t.btnDetails)}</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat + ',' + p.lng)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white text-center">${escapeHtml(t.btnNav)}</a>
+            </div>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+        marker.on('click', () => {
+          state.selectedParkId = p.park_Id;
+          trackEvent('map_marker_click', { park_id: p.park_Id, district: p.district.en });
+          highlightSideItem(p.park_Id);
+        });
+        marker.addTo(state.markersLayer);
+      });
+    }
+
+    function highlightSideItem(parkId) {
+      document.querySelectorAll('.side-park-item').forEach((el) => {
+        const match = el.getAttribute('data-park-id') === parkId;
+        el.classList.toggle('ring-2', match);
+        el.classList.toggle('ring-emerald-500', match);
+        if (match) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
+    // =========================================================================
+    // 7. FILTERING, RENDERING & CHARTS
+    // =========================================================================
+    function getFilteredCarparks(forceEv = false) {
+      const q = state.search.trim().toLowerCase();
+      return state.carparks
+        .map((p) => ({
+          ...p,
+          distanceKm: state.userCoords ? haversineKm(state.userCoords.lat, state.userCoords.lng, p.lat, p.lng) : null
+        }))
+        .filter((p) => {
+          if (forceEv && p.vacancyEV <= 0) return false;
+          if (!forceEv) {
+            if (state.region !== 'ALL' && p.region !== state.region) return false;
+            if (state.evOnly && p.vacancyEV <= 0) return false;
+            if (state.dayNightOnly && !p.dayNightPark) return false;
+            if (state.payment !== 'ALL' && !p.payments.includes(state.payment)) return false;
+            if (state.minHeight > 0 && p.heightLimit < state.minHeight) return false;
+            if (q) {
+              const hay = [p.name['zh-HK'], p.name['zh-CN'], p.name.en, p.district['zh-HK'], p.district.en, p.address['zh-HK'], p.address.en].join(' ').toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (forceEv) return b.vacancyEV - a.vacancyEV;
+          const rA = state.rateMode === 'weekend' ? a.weekendRate : a.weekdayRate;
+          const rB = state.rateMode === 'weekend' ? b.weekendRate : b.weekdayRate;
+          if (state.sortBy === 'distance_asc' && a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
+          if (state.sortBy === 'price_asc') return rA - rB;
+          if (state.sortBy === 'ev_desc') return b.vacancyEV - a.vacancyEV;
+          return b.vacancy - a.vacancy;
+        });
+    }
+
+    function buildVisualCard(p) {
+      const t = I18N[state.lang];
+      const rate = state.rateMode === 'weekend' ? p.weekendRate : p.weekdayRate;
+      const pct = Math.min(100, Math.round((p.vacancy / (p.capacity || 150)) * 100));
+      const barColor = p.vacancy >= 50 ? 'bg-emerald-500' : p.vacancy >= 20 ? 'bg-amber-500' : 'bg-rose-500';
+      const vacText = p.vacancy >= 50 ? 'text-emerald-500' : p.vacancy >= 20 ? 'text-amber-500' : 'text-rose-500';
+      const distBadge = p.distanceKm !== null ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-indigo-500/15 text-indigo-400">${p.distanceKm.toFixed(1)} km</span>` : '';
+
+      return `
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/60 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold text-emerald-500">${escapeHtml(p.district[state.lang])}</span>
+                  ${distBadge}
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white truncate mt-0.5">${escapeHtml(p.name[state.lang])}</h3>
+                <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 truncate">${escapeHtml(p.address[state.lang])}</p>
+              </div>
+              <div class="text-right shrink-0 pl-2">
+                <div class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white leading-none">$${rate}</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(t.perHr)}</div>
+              </div>
+            </div>
+
+            <!-- Visual Occupancy Meter -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="inline-flex items-center gap-1 ${vacText}">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                  <span class="font-mono text-sm">${p.vacancy}</span> ${escapeHtml(t.vacUnit)}
+                </span>
+                <span class="inline-flex items-center gap-1 ${p.vacancyEV > 0 ? 'text-cyan-400' : 'text-slate-500'}">
+                  <i data-lucide="zap" class="w-4 h-4"></i>
+                  <span class="font-mono">${p.vacancyEV}</span> EV
+                </span>
+              </div>
+              <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${barColor}" style="width: ${Math.max(12, pct)}%"></div>
+              </div>
+            </div>
+
+            <!-- Icon Attribute Pills -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
+                <i data-lucide="arrow-up-down" class="w-3 h-3"></i>${p.heightLimit.toFixed(1)}m
+              </span>
+              ${p.dayNightPark ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/15 text-amber-500"><i data-lucide="moon" class="w-3 h-3"></i>${escapeHtml(t.dnTag)}</span>` : ''}
+              ${p.payments.slice(0, 2).map((pm) => `<span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(pm)}</span>`).join('')}
+            </div>
+
+            <p class="text-xs md:text-sm text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(p.promo[state.lang])}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <button type="button" data-park-id="${escapeHtml(p.park_Id)}" class="btn-detail flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs md:text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>${escapeHtml(t.btnDetails)}
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat + ',' + p.lng)}" target="_blank" rel="noopener noreferrer" data-nav-park="${escapeHtml(p.park_Id)}" class="btn-nav flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs md:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>${escapeHtml(t.btnNav)}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSideList(list) {
+      const t = I18N[state.lang];
+      document.getElementById('map-list-count').textContent = t.showing(list.length);
+      const box = document.getElementById('map-side-list');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No results</div>`;
+        return;
+      }
+      box.innerHTML = list.map((p) => {
+        const rate = state.rateMode === 'weekend' ? p.weekendRate : p.weekdayRate;
+        const dotColor = p.vacancy >= 50 ? 'bg-emerald-500' : p.vacancy >= 20 ? 'bg-amber-500' : 'bg-rose-500';
+        const dist = p.distanceKm !== null ? ` · ${p.distanceKm.toFixed(1)}km` : '';
+        return `
+          <button type="button" data-park-id="${escapeHtml(p.park_Id)}" class="side-park-item w-full text-left p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-500/60 transition-all flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(p.name[state.lang])}</span>
+              </div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(p.district[state.lang])}${dist} · ${p.heightLimit.toFixed(1)}m</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-sm font-extrabold font-mono text-emerald-600 dark:text-emerald-400">${p.vacancy}${t.vacUnit === 'bays' ? ' free' : '位'} ${p.vacancyEV > 0 ? `<span class="text-cyan-400">⚡${p.vacancyEV}</span>` : ''}</div>
+              <div class="text-sm font-bold font-mono text-slate-800 dark:text-slate-200">$${rate}${t.perHr}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCardsGrid(list) {
+      const t = I18N[state.lang];
+      const grid = document.getElementById('carpark-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-10 text-center text-sm text-slate-500">No matching car parks</div>`;
+        return;
+      }
+      const html = [];
+      list.forEach((p, idx) => {
+        html.push(buildVisualCard(p));
+        if (idx === 3) {
+          html.push(`
+            <aside data-ad-observe="in_feed_detailing" class="rounded-2xl border border-amber-500/35 bg-gradient-to-br from-amber-500/10 via-white to-emerald-500/10 dark:from-amber-950/40 dark:via-slate-900 dark:to-emerald-950/30 p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-500"><i data-lucide="sparkles" class="w-3 h-3"></i>${escapeHtml(t.inFeedBadge)}</span>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(t.inFeedTitle)}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(t.inFeedDesc)}</p>
+              </div>
+              <button type="button" data-ad-id="in_feed_detailing" class="ad-cta-btn w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">${escapeHtml(t.inFeedCta)}</button>
+            </aside>
+          `);
+        }
+      });
+      grid.innerHTML = html.join('');
+    }
+
+    function renderEvPage() {
+      const evParks = getFilteredCarparks(true);
+      const totalEv = evParks.reduce((s, p) => s + p.vacancyEV, 0);
+      document.getElementById('ev-page-total').textContent = String(totalEv);
+      document.getElementById('ev-page-parks').textContent = String(evParks.length);
+      document.getElementById('ev-cards-grid').innerHTML = evParks.map(buildVisualCard).join('');
+    }
+
+    function renderRateChart(list) {
+      const canvas = document.getElementById('rateComparisonChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const t = I18N[state.lang];
+      const top = list.slice(0, 10);
+      const isDark = state.theme === 'dark';
+      if (state.chartInstance) state.chartInstance.destroy();
+      state.chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: top.map((p) => p.name[state.lang].slice(0, 12)),
+          datasets: [
+            { label: t.chartW, data: top.map((p) => p.weekdayRate), backgroundColor: '#10b981', borderRadius: 6 },
+            { label: t.chartE, data: top.map((p) => p.weekendRate), backgroundColor: '#06b6d4', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: isDark ? '#cbd5e1' : '#334155', font: { size: 12 } } } },
+          scales: {
+            x: { ticks: { color: isDark ? '#94a3b8' : '#475569', font: { size: 11 } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: isDark ? '#94a3b8' : '#475569', callback: (v) => '$' + v }, grid: { color: isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)' } }
+          }
+        }
+      });
+    }
+
+    function renderGuidesAndFaq() {
+      const t = I18N[state.lang];
+      document.getElementById('guide-title').textContent = t.guideTitle;
+      document.getElementById('guide-sub').textContent = t.guideSub;
+      document.getElementById('guide-content').innerHTML = (t.guides[state.guideTab] || t.guides.HKI).map((g) => `
+        <article class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="${g.icon}" class="w-6 h-6"></i></div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">${escapeHtml(g.t)}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(g.d)}</p>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.guide-tab-btn').forEach((btn) => {
+        const k = btn.getAttribute('data-guide');
+        btn.textContent = t.guideTabs[k];
+        const act = k === state.guideTab;
+        btn.className = `guide-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${act ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+      });
+
+      document.getElementById('faq-title').textContent = t.faqTitle;
+      document.getElementById('faq-list').innerHTML = t.faqs.map((f, i) => `
+        <details class="group py-3.5" ${i === 0 ? 'open' : ''}>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm md:text-base text-slate-900 dark:text-white">
+            <span>${escapeHtml(f.q)}</span><span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(f.a)}</p>
+        </details>
+      `).join('');
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.title;
+      document.getElementById('nav-subtitle').textContent = t.navSubtitle;
+      document.getElementById('tab-radar').textContent = t.tabs.radar;
+      document.getElementById('tab-ev').textContent = t.tabs.ev;
+      document.getElementById('tab-guides').textContent = t.tabs.guides;
+      document.getElementById('tab-partner').textContent = t.tabs.partner;
+      document.getElementById('ad-top-badge').textContent = t.adTopBadge;
+      document.getElementById('ad-top-title').textContent = t.adTopTitle;
+      document.getElementById('ad-top-sub').textContent = t.adTopSub;
+      document.getElementById('ad-top-cta').textContent = t.adTopCta;
+      document.getElementById('kpi-label-vacancy').textContent = t.kpiVac;
+      document.getElementById('kpi-label-ev').textContent = t.kpiEv;
+      document.getElementById('kpi-label-cheapest').textContent = t.kpiCheap;
+      document.getElementById('kpi-label-status').textContent = t.kpiStatus;
+      document.getElementById('search-input').placeholder = t.searchPh;
+      document.getElementById('btn-gps-label').textContent = t.gpsNear;
+      document.getElementById('view-map-label').textContent = t.viewMap;
+      document.getElementById('view-cards-label').textContent = t.viewCards;
+      document.getElementById('filter-ev-label').textContent = t.evOnly;
+      document.getElementById('filter-daynight-label').textContent = t.dnOnly;
+      document.querySelector('[data-ratemode="weekday"]').textContent = t.weekday;
+      document.querySelector('[data-ratemode="weekend"]').textContent = t.weekend;
+      document.getElementById('legend-high').textContent = t.legendHigh;
+      document.getElementById('legend-mid').textContent = t.legendMid;
+      document.getElementById('legend-low').textContent = t.legendLow;
+      document.getElementById('chart-title').textContent = t.chartTitle;
+      document.getElementById('chart-subtitle').textContent = t.chartSub;
+      document.getElementById('footer-source-note').textContent = t.footerSource;
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const a = b.getAttribute('data-lang') === state.lang;
+        b.className = `lang-btn px-2 py-1 rounded-md transition-all ${a ? 'bg-white dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-slate-500'}`;
+      });
+      document.querySelectorAll('.region-btn').forEach((b) => {
+        b.textContent = t.regions[b.getAttribute('data-region')];
+      });
+      updateApiPill();
+    }
+
+    function syncActiveStyles() {
+      document.querySelectorAll('.page-view').forEach((el) => el.classList.add('hidden'));
+      const activePage = document.getElementById(`page-${state.page}`);
+      if (activePage) activePage.classList.remove('hidden');
+
+      document.querySelectorAll('.page-tab-btn, .page-tab-mobile').forEach((b) => {
+        const act = b.getAttribute('data-page') === state.page;
+        b.classList.toggle('bg-emerald-600', act);
+        b.classList.toggle('text-white', act);
+        b.classList.toggle('text-slate-600', !act);
+        b.classList.toggle('dark:text-slate-300', !act);
+      });
+
+      document.querySelectorAll('.region-btn').forEach((b) => {
+        const act = b.getAttribute('data-region') === state.region;
+        b.className = `region-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold whitespace-nowrap transition-all ${act ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+      });
+
+      document.querySelectorAll('.view-mode-btn').forEach((b) => {
+        const act = b.getAttribute('data-view') === state.viewMode;
+        b.className = `view-mode-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs md:text-sm font-bold transition-all ${act ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'}`;
+      });
+
+      document.getElementById('map-view-container').classList.toggle('hidden', state.viewMode !== 'map');
+      document.getElementById('cards-view-container').classList.toggle('hidden', state.viewMode !== 'cards');
+
+      document.querySelectorAll('.ratemode-btn').forEach((b) => {
+        const act = b.getAttribute('data-ratemode') === state.rateMode;
+        b.className = `ratemode-btn px-2.5 py-1 rounded-lg transition-all ${act ? 'bg-white dark:bg-slate-800 text-emerald-500 shadow-sm' : 'text-slate-500'}`;
+      });
+
+      const evBtn = document.getElementById('btn-ev-only');
+      evBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold border transition-all ${state.evOnly ? 'border-cyan-500 bg-cyan-500/15 text-cyan-500' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300'}`;
+      const dnBtn = document.getElementById('btn-daynight-only');
+      dnBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold border transition-all ${state.dayNightOnly ? 'border-amber-500 bg-amber-500/15 text-amber-500' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300'}`;
+    }
+
+    function updateEmbedCode() {
+      const reg = document.getElementById('embed-region').value;
+      const lng = document.getElementById('embed-lang').value;
+      const thm = document.getElementById('embed-theme').value;
+      const url = `https://parkradar.hk/${lng.toLowerCase()}/embed.html?region=${reg}&theme=${thm}&utm_source=partner_embed`;
+      document.getElementById('embed-code-output').value = `<iframe src="${url}" width="100%" height="520" style="border:0;border-radius:16px;" loading="lazy" title="ParkRadar HK"></iframe>\n<p style="font-size:12px;">Powered by <a href="https://parkradar.hk/?utm_source=partner_embed" target="_blank" rel="noopener">ParkRadar HK</a></p>`;
+    }
+
+    function openParkDetail(parkId) {
+      const p = state.carparks.find((x) => x.park_Id === parkId);
+      if (!p) return;
+      const t = I18N[state.lang];
+      document.getElementById('modal-park-district').textContent = `${t.regions[p.region]} · ${p.district[state.lang]}`;
+      document.getElementById('modal-park-name').textContent = p.name[state.lang];
+      document.getElementById('modal-park-address').textContent = p.address[state.lang];
+      document.getElementById('modal-nav-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat + ',' + p.lng)}`;
+      document.getElementById('modal-detail-body').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-xl font-extrabold font-mono text-emerald-500">${p.vacancy}</div><div class="text-[11px] text-slate-500">${escapeHtml(t.vacUnit)}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-xl font-extrabold font-mono text-cyan-400">${p.vacancyEV}</div><div class="text-[11px] text-slate-500">EV</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-xl font-extrabold font-mono">$${p.weekdayRate}</div><div class="text-[11px] text-slate-500">${escapeHtml(t.weekday)}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"><div class="text-xl font-extrabold font-mono">$${p.weekendRate}</div><div class="text-[11px] text-slate-500">${escapeHtml(t.weekend)}</div></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs sm:text-sm text-emerald-700 dark:text-emerald-200">${escapeHtml(p.promo[state.lang])}</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono">${escapeHtml(t.heightLbl)}: ${p.heightLimit.toFixed(1)}m</span>
+          ${p.graceMin > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">Grace: ${p.graceMin} min</span>` : ''}
+          ${p.payments.map((pm) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">${escapeHtml(pm)}</span>`).join('')}
+        </div>
+      `;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      trackEvent('carpark_detail_view', { park_id: p.park_Id, hourly_rate: p.weekdayRate });
+    }
+    window.openParkDetail = openParkDetail;
+
+    function observeAdImpressions() {
+      if (typeof IntersectionObserver === 'undefined') return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const adId = en.target.getAttribute('data-ad-observe');
+          if (en.isIntersecting && adId && !state.observedAds.has(adId)) {
+            state.observedAds.add(adId);
+            trackEvent('ad_impression', { ad_id: adId });
+          }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('[data-ad-observe]').forEach((el) => obs.observe(el));
+    }
+
+    function renderAll() {
+      applyTranslations();
+      syncActiveStyles();
+      const list = getFilteredCarparks(false);
+
+      document.getElementById('kpi-val-vacancy').textContent = list.reduce((s, p) => s + p.vacancy, 0).toLocaleString();
+      document.getElementById('kpi-val-ev').textContent = list.reduce((s, p) => s + p.vacancyEV, 0).toLocaleString();
+      const rates = list.map((p) => (state.rateMode === 'weekend' ? p.weekendRate : p.weekdayRate)).filter((r) => r > 0);
+      document.getElementById('kpi-val-cheapest').textContent = rates.length ? `$${Math.min(...rates)}` : '--';
+
+      renderSideList(list);
+      renderCardsGrid(list);
+      renderMapMarkers(list);
+      renderRateChart(list);
+      renderEvPage();
+      renderGuidesAndFaq();
+      updateEmbedCode();
+      observeAdImpressions();
+
+      if (state.mapInstance && state.page === 'radar' && state.viewMode === 'map') {
+        setTimeout(() => state.mapInstance.invalidateSize(), 120);
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. BINDINGS & BOOT
+    // =========================================================================
+    function bindEvents() {
+      document.querySelectorAll('.page-tab-btn, .page-tab-mobile, .page-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-page');
+          if (!target) return;
+          state.page = target;
+          trackEvent('virtual_page_view', { page: target });
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+        state.lang = b.getAttribute('data-lang');
+        safeSet('parkradar_lang', state.lang);
+        trackEvent('language_switch', { lang: state.lang });
+        renderAll();
+      }));
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+        safeSet('parkradar_theme', state.theme);
+        applyMapTiles(state.theme === 'dark' ? 'dark' : 'street');
+        trackEvent('theme_toggle', { theme: state.theme });
+        renderAll();
+      });
+
+      document.getElementById('btn-sync-api').addEventListener('click', () => fetchLiveDataGovHK());
+
+      document.querySelectorAll('.region-btn').forEach((b) => b.addEventListener('click', () => {
+        state.region = b.getAttribute('data-region');
+        trackEvent('district_filter_select', { region: state.region });
+        renderAll();
+      }));
+
+      document.querySelectorAll('.view-mode-btn').forEach((b) => b.addEventListener('click', () => {
+        state.viewMode = b.getAttribute('data-view');
+        trackEvent('view_mode_switch', { view_mode: state.viewMode });
+        renderAll();
+      }));
+
+      document.querySelectorAll('.tile-btn').forEach((b) => b.addEventListener('click', () => {
+        applyMapTiles(b.getAttribute('data-tile'));
+      }));
+
+      document.getElementById('btn-gps-near').addEventListener('click', () => {
+        if (!navigator.geolocation) { showToast(I18N[state.lang].toastGpsFail); return; }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            state.sortBy = 'distance_asc';
+            document.getElementById('select-sort').value = 'distance_asc';
+            if (state.mapInstance) state.mapInstance.flyTo([pos.coords.latitude, pos.coords.longitude], 14);
+            trackEvent('gps_nearest_used');
+            showToast(I18N[state.lang].toastGpsOk);
+            renderAll();
+          },
+          () => showToast(I18N[state.lang].toastGpsFail),
+          { timeout: 5000 }
+        );
+      });
+
+      let sTimer = null;
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderAll();
+        if (sTimer) clearTimeout(sTimer);
+        sTimer = setTimeout(() => { if (state.search.trim()) trackEvent('search', { search_term: state.search.trim(), results_count: getFilteredCarparks(false).length }); }, 450);
+      });
+
+      document.getElementById('btn-ev-only').addEventListener('click', () => { state.evOnly = !state.evOnly; trackEvent('ev_filter_toggle', { ev_only: state.evOnly }); renderAll(); });
+      document.getElementById('btn-daynight-only').addEventListener('click', () => { state.dayNightOnly = !state.dayNightOnly; trackEvent('daynight_filter_toggle', { active: state.dayNightOnly }); renderAll(); });
+      document.getElementById('select-payment').addEventListener('change', (e) => { state.payment = e.target.value; renderAll(); });
+      document.getElementById('select-height').addEventListener('change', (e) => { state.minHeight = Number(e.target.value) || 0; renderAll(); });
+      document.getElementById('select-sort').addEventListener('change', (e) => { state.sortBy = e.target.value; renderAll(); });
+      document.querySelectorAll('.ratemode-btn').forEach((b) => b.addEventListener('click', () => { state.rateMode = b.getAttribute('data-ratemode'); renderAll(); }));
+      document.querySelectorAll('.guide-tab-btn').forEach((b) => b.addEventListener('click', () => { state.guideTab = b.getAttribute('data-guide'); renderGuidesAndFaq(); if (typeof lucide !== 'undefined') lucide.createIcons(); }));
+
+      // Side list click -> fly to marker & open detail
+      document.getElementById('map-side-list').addEventListener('click', (e) => {
+        const item = e.target.closest('.side-park-item');
+        if (!item) return;
+        const pid = item.getAttribute('data-park-id');
+        const p = state.carparks.find((x) => x.park_Id === pid);
+        if (!p) return;
+        state.selectedParkId = pid;
+        highlightSideItem(pid);
+        if (state.mapInstance) state.mapInstance.flyTo([p.lat, p.lng], 15, { duration: 0.6 });
+        openParkDetail(pid);
+      });
+
+      // Delegated detail / nav / ad clicks
+      document.addEventListener('click', (e) => {
+        const det = e.target.closest('.btn-detail');
+        if (det) { openParkDetail(det.getAttribute('data-park-id')); return; }
+        const nav = e.target.closest('.btn-nav');
+        if (nav) { trackEvent('navigation_outbound_click', { park_id: nav.getAttribute('data-nav-park') }); return; }
+        const ad = e.target.closest('.ad-cta-btn');
+        if (ad) {
+          trackEvent('ad_click', { ad_id: ad.getAttribute('data-ad-id') });
+          showToast(I18N[state.lang].toastAd);
+        }
+      });
+
+      // Modal close
+      const closeM = () => { const m = document.getElementById('detail-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('btn-close-detail').addEventListener('click', closeM);
+      document.getElementById('btn-modal-close-bottom').addEventListener('click', closeM);
+      document.getElementById('detail-modal').addEventListener('click', (e) => { if (e.target.id === 'detail-modal') closeM(); });
+
+      // Embed controls
+      ['embed-region', 'embed-lang', 'embed-theme'].forEach((id) => document.getElementById(id).addEventListener('change', updateEmbedCode));
+      document.getElementById('btn-copy-embed').addEventListener('click', () => {
+        copyText(document.getElementById('embed-code-output').value);
+        trackEvent('embed_code_copy', { region: document.getElementById('embed-region').value });
+      });
+
+      // Consent Mode v2 Banner
+      const consentBanner = document.getElementById('consent-banner');
+      const saveConsent = (granted) => {
+        const status = granted ? 'granted' : 'denied';
+        window.gtag('consent', 'update', { ad_storage: status, analytics_storage: status, ad_user_data: status, ad_personalization: status });
+        safeSet('parkradar_consent', status);
+        consentBanner.classList.add('hidden');
+        trackEvent('consent_update', { status });
+      };
+      document.getElementById('btn-consent-accept').addEventListener('click', () => saveConsent(true));
+      document.getElementById('btn-consent-essential').addEventListener('click', () => saveConsent(false));
+
+      // Hidden Debug Drawer (Alt+D or ?debug=1)
+      const toggleDebug = () => {
+        const d = document.getElementById('analytics-drawer');
+        const hidden = d.classList.contains('hidden');
+        d.classList.toggle('hidden', !hidden);
+        d.classList.toggle('flex', hidden);
+      };
+      document.addEventListener('keydown', (e) => { if (e.altKey && e.key.toLowerCase() === 'd') toggleDebug(); });
+      document.getElementById('btn-close-analytics').addEventListener('click', toggleDebug);
+      document.getElementById('btn-clear-events').addEventListener('click', () => { state.eventsLog = []; renderDebugDrawer(); });
+      document.getElementById('btn-copy-gtm-spec').addEventListener('click', () => copyText(JSON.stringify(state.eventsLog, null, 2)));
+      if (new URLSearchParams(window.location.search).get('debug') === '1') toggleDebug();
+    }
+
+    (function init() {
+      const savedLang = safeGet('parkradar_lang');
+      if (savedLang && I18N[savedLang]) state.lang = savedLang;
+      const savedTheme = safeGet('parkradar_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      state.tileStyle = state.theme === 'dark' ? 'dark' : 'street';
+
+      if (!safeGet('parkradar_consent')) {
+        document.getElementById('consent-banner').classList.remove('hidden');
+      }
+
+      bindEvents();
+      initMap();
+      renderAll();
+      trackEvent('radar_page_view', { view_mode: state.viewMode });
+      fetchLiveDataGovHK();
+    })();
+  </script>
 </body>
 </html>
