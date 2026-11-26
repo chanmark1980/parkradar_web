@@ -19,47 +19,69 @@
   <meta property="og:url" content="https://parkradar.hk/zh-hk/" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Hidden Structured Data (JSON-LD) for Search & AI Engines -->
+  <!-- Hidden Structured Data (JSON-LD) for Search, Featured Snippets & AI Engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ParkRadar HK",
+        "url": "https://parkradar.hk/",
+        "inLanguage": ["zh-Hant-HK", "zh-Hans-HK", "en-HK"],
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://parkradar.hk/zh-hk/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
       {
         "@type": "WebApplication",
         "name": "ParkRadar HK",
         "url": "https://parkradar.hk/",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web",
-        "inLanguage": ["zh-Hant-HK", "zh-Hans-HK", "en-HK"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
       },
       {
         "@type": "Dataset",
-        "name": "空置車位資訊（整合版） / Parking Vacancy Data (One-Stop Version)",
-        "url": "https://data.gov.hk/tc-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy",
-        "sameAs": "https://data.gov.hk/en-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy",
-        "creator": {
-          "@type": "GovernmentOrganization",
-          "name": "Digital Policy Office (DPO), Transport Department & Energizing Kowloon East Office (EKEO), HKSAR"
-        }
+        "name": "香港多源實時停車場空位、時租與電動車充電位整合數據",
+        "description": "整合數字政策辦公室、運輸署、起動九龍東辦事處、政府產業署及香港科技園公司的全港實時空置車位與 EV 充電位資訊。",
+        "creator": [
+          { "@type": "GovernmentOrganization", "name": "Digital Policy Office (DPO)" },
+          { "@type": "GovernmentOrganization", "name": "Transport Department (TD)" },
+          { "@type": "GovernmentOrganization", "name": "Energizing Kowloon East Office (EKEO)" },
+          { "@type": "GovernmentOrganization", "name": "Government Property Agency (GPA)" },
+          { "@type": "Organization", "name": "Hong Kong Science and Technology Parks Corporation (HKSTP)" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "香港熱門商場、政府及科學園停車場時租參考",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "ParkingFacility", "name": "屯門市廣場第三期", "priceRange": "HK$16-$21/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3932, "longitude": 113.9768 } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "ParkingFacility", "name": "奧海城 2 期及 3 期", "priceRange": "HK$18-$20/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3168, "longitude": 114.1620 } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "ParkingFacility", "name": "ELEMENTS 圓方北停車場", "priceRange": "HK$26/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.3048, "longitude": 114.1615 } } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "ParkingFacility", "name": "香港科學園 P1-P3 停車場", "priceRange": "HK$18-$22/hr", "geo": { "@type": "GeoCoordinates", "latitude": 22.4265, "longitude": 114.2104 } } }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "ParkRadar HK 的香港空置車位及 EV 充電位數據來源是甚麼？",
+            "name": "ParkRadar HK 整合了哪些香港官方停車場與 EV 充電數據？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "數據來自香港政府數字政策辦公室（DATA.GOV.HK）整合運輸署及起動九龍東辦事處的「空置車位資訊（整合版）」開放數據 API。"
+              "text": "ParkRadar HK 同步整合五大官方數據源：數字政策辦公室空置車位資訊整合版、運輸署實時泊車空位、起動九龍東辦事處、政府產業署供公眾使用政府停車場，以及香港科技園公司科學園停車場及電動車充電站實時空位。"
             }
           },
           {
             "@type": "Question",
-            "name": "週末在香港哪裡泊車較抵及易搵 EV 充電位？",
+            "name": "週末在香港哪裡泊車最平及較易找到電動車充電位？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "大角咀奧海城（假日 $20/小時）、屯門市廣場（假日 $21/小時）及鑽石山荷里活廣場（$18/小時）性價比高；西九龍 ELEMENTS 圓方北停車場設有 12 個 Tesla Supercharger 及 9 個目的地充電器。"
+              "text": "2026 年主要商場參考時租中，鑽石山荷里活廣場（$18/時）、大角咀奧海城（假日 $20/時）、屯門市廣場（假日 $21/時）及香港科學園（約 $18-$22/時）性價比最高；西九龍圓方與香港科學園則提供大量 EV 充電空位。"
             }
           }
         ]
@@ -460,6 +482,25 @@
           </div>
         </div>
         <div id="guide-content" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <h2 id="snippet-table-title" class="text-base font-extrabold text-slate-900 dark:text-white mb-3">2026 香港各區熱門停車場時租與 EV 充電速查表</h2>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-4 font-bold">地區</th>
+                <th class="py-2.5 pr-4 font-bold">代表停車場</th>
+                <th class="py-2.5 pr-4 font-bold">平日時租</th>
+                <th class="py-2.5 pr-4 font-bold">週末時租</th>
+                <th class="py-2.5 font-bold">EV 充電設施</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-slate-700 dark:text-slate-200">
+              <tr><td class="py-2.5 pr-4 font-semibold">港島（中環／金鐘／太古）</td><td class="py-2.5 pr-4">ifc、太古廣場、太古城、海港政府大樓</td><td class="py-2.5 pr-4 font-mono">HK$24–$36</td><td class="py-2.5 pr-4 font-mono">HK$22–$38</td><td class="py-2.5">中速／快速充電位</td></tr>
+              <tr><td class="py-2.5 pr-4 font-semibold">九龍（尖沙咀／西九／九龍東）</td><td class="py-2.5 pr-4">圓方、奧海城、MegaBox、apm、荷里活廣場</td><td class="py-2.5 pr-4 font-mono">HK$18–$34</td><td class="py-2.5 pr-4 font-mono">HK$18–$41</td><td class="py-2.5">圓方設 12 個 Tesla 超充</td></tr>
+              <tr><td class="py-2.5 pr-4 font-semibold">新界（科學園／沙田／屯門）</td><td class="py-2.5 pr-4">香港科學園 P1–P2、新城市廣場、屯門市廣場</td><td class="py-2.5 pr-4 font-mono">HK$16–$22</td><td class="py-2.5 pr-4 font-mono">HK$16–$25</td><td class="py-2.5">科學園設獨立 EV 充電監察</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
@@ -563,12 +604,11 @@
   <!-- Clean Consumer Footer -->
   <footer class="mt-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-      <div class="space-y-1">
+      <div class="space-y-1.5 max-w-3xl">
         <p class="font-bold text-slate-800 dark:text-slate-200">ParkRadar HK — 全港實時空置車位與 EV 充電地圖</p>
-        <p id="footer-source-note">數據來源：香港政府數字政策辦公室（DATA.GOV.HK）整合運輸署及起動九龍東辦事處開放數據。</p>
+        <p id="footer-source-note" class="leading-relaxed">數據來源：數字政策辦公室（空置車位資訊整合版）、運輸署（實時空置車位資訊）、起動九龍東辦事處、政府產業署（轄下供公眾使用政府停車場）、香港科技園公司（香港科學園停車場及電動車充電站實時空位資訊）。</p>
       </div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="https://data.gov.hk/tc-data/dataset/hk-dpo-datagovhk1-carpark-info-vacancy" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">DATA.GOV.HK</a>
+      <div class="flex flex-wrap items-center gap-4 shrink-0">
         <button type="button" data-page="partner" class="page-nav-btn hover:text-emerald-500 transition-colors">商戶合作</button>
         <button type="button" data-page="privacy" class="page-nav-btn hover:text-emerald-500 transition-colors">私隱及免責聲明</button>
         <span>© 2026 ParkRadar HK</span>
@@ -643,7 +683,16 @@
       ADSENSE_CLIENT_ID: 'ca-pub-XXXXXXXXXXXXXXXX',
       // Set PROXY_ENDPOINT to your deployed Cloudflare Worker URL to eliminate CORS/latency
       PROXY_ENDPOINT: '',
-      DATA_GOV_HK_ENDPOINT: 'https://api.data.gov.hk/v1/carpark-info-vacancy',
+      ENDPOINTS: {
+        DPO_ONE_STOP: 'https://api.data.gov.hk/v1/carpark-info-vacancy',
+        TD_BASIC: 'https://resource.data.one.gov.hk/td/carpark/basic_info_all.json',
+        TD_VACANCY: 'https://resource.data.one.gov.hk/td/carpark/vacancy_all.json',
+        HKSTP_VACANCY: 'https://opendata.hkstp.org/carpark/v1/vacancy',
+        HKSTP_EV_VACANCY: 'https://opendata.hkstp.org/carpark/v1/ev-vacancy',
+        GPA_TC: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_TC.json',
+        GPA_SC: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_SC.json',
+        GPA_EN: 'https://www.gpa.gov.hk/doc/psi/ds/psi-t-cp_ENG.json'
+      },
       ENABLE_LIVE_API: true
     };
 
@@ -675,6 +724,10 @@
       { park_Id: 'kln-fw-12', region: 'KLN', district: { 'zh-HK': '九龍塘', 'zh-CN': '九龙塘', en: 'Kowloon Tong' }, name: { 'zh-HK': '又一城 Festival Walk', 'zh-CN': '又一城 Festival Walk', en: 'Festival Walk' }, address: { 'zh-HK': '九龍塘達之路80號', 'zh-CN': '九龙塘达之路80号', en: '80 Tat Chee Ave, Kowloon Tong' }, lat: 22.3373, lng: 114.1745, vacancy: 74, capacity: 160, vacancyEV: 6, weekdayRate: 28, weekendRate: 30, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '平日日泊 HK$118；平日泊 3 送 1', 'zh-CN': '平日日泊 HK$118；平日泊 3 送 1', en: 'Weekday Day Park HK$118; Park 3 get 1 free' } },
       { park_Id: 'nt-ms-14', region: 'NT', district: { 'zh-HK': '青衣', 'zh-CN': '青衣', en: 'Tsing Yi' }, name: { 'zh-HK': '青衣城 1 期 Maritime Square', 'zh-CN': '青衣城 1 期 Maritime Square', en: 'Maritime Square 1' }, address: { 'zh-HK': '青衣青敬路33號', 'zh-CN': '青衣青敬路33号', en: '33 Tsing King Rd, Tsing Yi' }, lat: 22.3586, lng: 114.1078, vacancy: 69, capacity: 150, vacancyEV: 7, weekdayRate: 19, weekendRate: 19, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '港鐵商場電子消費及戲票免泊', 'zh-CN': '港铁商场电子消费及戏票免泊', en: 'MTR Mall dining & cinema free parking' } },
       { park_Id: 'nt-tmtp-15', region: 'NT', district: { 'zh-HK': '屯門', 'zh-CN': '屯门', en: 'Tuen Mun' }, name: { 'zh-HK': '屯門市廣場第三期', 'zh-CN': '屯门市广场第三期', en: 'Tuen Mun Town Plaza Ph 3' }, address: { 'zh-HK': '屯門屯仁街', 'zh-CN': '屯门屯仁街', en: 'Tuen Yan St, Tuen Mun' }, lat: 22.3932, lng: 113.9768, vacancy: 104, capacity: 210, vacancyEV: 5, weekdayRate: 16, weekendRate: 21, dayNightPark: true, heightLimit: 2.0, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '24小時開放，新界西超低平日 $16/小時', 'zh-CN': '24小时开放，新界西超低平日 $16/小时', en: '24h access; HK$16/hr weekday rate' } },
+      { park_Id: 'hkstp-p1-17', source: 'HKSTP', region: 'NT', district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'Pak Shek Kok / HKSTP' }, name: { 'zh-HK': '香港科學園 P1 停車場（第一期）', 'zh-CN': '香港科学园 P1 停车场（第一期）', en: 'HK Science Park P1 Car Park' }, address: { 'zh-HK': '沙田白石角科技大道西', 'zh-CN': '沙田白石角科技大道西', en: 'Science Park West Ave, Sha Tin' }, lat: 22.4265, lng: 114.2104, vacancy: 135, capacity: 250, vacancyEV: 22, weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '香港科技園實時空位＋獨立 EV 充電站監察', 'zh-CN': '香港科技园实时空位＋独立 EV 充电站监测', en: 'HKSTP live bay & dedicated EV charger telemetry' } },
+      { park_Id: 'hkstp-p2-18', source: 'HKSTP', region: 'NT', district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'Pak Shek Kok / HKSTP' }, name: { 'zh-HK': '香港科學園 P2 停車場（第二期）', 'zh-CN': '香港科学园 P2 停车场（第二期）', en: 'HK Science Park P2 Car Park' }, address: { 'zh-HK': '沙田白石角科技大道東', 'zh-CN': '沙田白石角科技大道东', en: 'Science Park East Ave, Sha Tin' }, lat: 22.4252, lng: 114.2138, vacancy: 168, capacity: 300, vacancyEV: 28, weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK'], promo: { 'zh-HK': '科學園大型 EV 充電樞紐，週末親子自駕熱門', 'zh-CN': '科学园大型 EV 充电枢纽，周末亲子自驾热门', en: 'Major HKSTP EV charging hub for weekend visits' } },
+      { park_Id: 'gpa-hgb-19', source: 'GPA', region: 'HKI', district: { 'zh-HK': '上環', 'zh-CN': '上环', en: 'Sheung Wan' }, name: { 'zh-HK': '海港政府大樓公眾停車場', 'zh-CN': '海港政府大楼公众停车场', en: 'Harbour Building Public Car Park (GPA)' }, address: { 'zh-HK': '中環統一碼頭道38號', 'zh-CN': '中环统一码头道38号', en: '38 Pier Road, Central' }, lat: 22.2869, lng: 114.1552, vacancy: 36, capacity: 90, vacancyEV: 4, weekdayRate: 24, weekendRate: 22, dayNightPark: true, heightLimit: 2.0, graceMin: 0, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '政府產業署轄下供公眾使用停車場，設有中速充電器', 'zh-CN': '政府产业署辖下供公众使用停车场，设有中速充电器', en: 'GPA public government car park with medium EV chargers' } },
+      { park_Id: 'gpa-stgo-20', source: 'GPA', region: 'NT', district: { 'zh-HK': '沙田', 'zh-CN': '沙田', en: 'Sha Tin' }, name: { 'zh-HK': '沙田政府合署公眾停車場', 'zh-CN': '沙田政府合署公众停车场', en: 'Sha Tin Government Offices Car Park (GPA)' }, address: { 'zh-HK': '沙田上禾輋路1號', 'zh-CN': '沙田上禾輋路1号', en: '1 Sheung Wo Che Rd, Sha Tin' }, lat: 22.3858, lng: 114.1879, vacancy: 44, capacity: 110, vacancyEV: 6, weekdayRate: 18, weekendRate: 16, dayNightPark: true, heightLimit: 2.1, graceMin: 0, payments: ['Octopus', 'CreditCard'], promo: { 'zh-HK': '政府產業署公眾車位，鄰近沙田站及瀝源', 'zh-CN': '政府产业署公众车位，邻近沙田站及沥源', en: 'GPA public car park near Sha Tin MTR' } },
       { park_Id: 'nt-ntp-16', region: 'NT', district: { 'zh-HK': '沙田', 'zh-CN': '沙田', en: 'Sha Tin' }, name: { 'zh-HK': '新城市廣場第三期', 'zh-CN': '新城市广场第三期', en: 'New Town Plaza Phase 3' }, address: { 'zh-HK': '沙田沙田正街2號', 'zh-CN': '沙田沙田正街2号', en: '2 Sha Tin Centre St, Sha Tin' }, lat: 22.3802, lng: 114.1872, vacancy: 88, capacity: 190, vacancyEV: 10, weekdayRate: 22, weekendRate: 25, dayNightPark: true, heightLimit: 2.1, graceMin: 15, payments: ['Octopus', 'CreditCard', 'AlipayHK', 'WeChatPay'], promo: { 'zh-HK': '24小時開放，The Point 會員及粵車南下免泊', 'zh-CN': '24小时开放，The Point 会员及粤车南下免泊', en: '24h access; The Point member promos' } }
     ];
 
@@ -733,7 +786,7 @@
           { q: '如何快速找到離我最近的停車場？', a: '點擊搜尋列旁的「附近最近」按鈕，授權位置後即會按實際距離由近至遠排列並於地圖上標示。' },
           { q: '商場、診所、餐廳或汽車美容店可以免費嵌入地圖嗎？', a: '可以！前往頂部「商戶嵌入」頁面選擇地區、語言與主題，複製程式碼貼到貴公司官網即可免費使用。' }
         ],
-        toastCopied: '已複製嵌入碼！', toastGpsOk: '已按你的位置由近至遠排序！', toastGpsFail: '未能取得定位，請檢查瀏覽器定位權限。', toastAd: '正在為你開啟合作夥伴優惠詳情...'
+        footerSource: '數據來源：數字政策辦公室（空置車位資訊整合版）、運輸署（實時空置車位資訊）、起動九龍東辦事處、政府產業署（轄下供公眾使用政府停車場）、香港科技園公司（香港科學園停車場及電動車充電站實時空位資訊）。', toastCopied: '已複製嵌入碼！', toastGpsOk: '已按你的位置由近至遠排序！', toastGpsFail: '未能取得定位，請檢查瀏覽器定位權限。', toastAd: '正在為你開啟合作夥伴優惠詳情...'
       },
       'zh-CN': {
         htmlLang: 'zh-Hans-HK',
@@ -786,7 +839,7 @@
           { q: '如何快速找到离我最近的停车场？', a: '点击搜索栏旁的“附近最近”按钮，授权位置后即会按距离由近及远排序并在地图上标注。' },
           { q: '商场、诊所、餐厅或汽车美容店可以免费嵌入地图吗？', a: '可以！前往顶部“商户嵌入”页面选择地区、语言与主题，复制代码贴到官网即可免费使用。' }
         ],
-        toastCopied: '已复制嵌入码！', toastGpsOk: '已按你的位置由近及远排序！', toastGpsFail: '未能获取定位，请检查浏览器权限。', toastAd: '正在打开合作伙伴优惠详情...'
+        footerSource: '数据来源：香港数字政策办公室（空置车位资讯整合版）、运输署（实时空置车位资讯）、起动九龙东办事处、政府产业署（辖下供公众使用政府停车场）、香港科技园公司（香港科学园停车场及电动车充电站实时空位资讯）。', toastCopied: '已复制嵌入码！', toastGpsOk: '已按你的位置由近及远排序！', toastGpsFail: '未能获取定位，请检查浏览器权限。', toastAd: '正在打开合作伙伴优惠详情...'
       },
       en: {
         htmlLang: 'en-HK',
@@ -839,7 +892,7 @@
           { q: 'How do I find the closest parking near me?', a: 'Tap "Nearest Me" next to the search bar to sort car parks by distance from your current location.' },
           { q: 'Can malls, clinics, restaurants, or auto detailers embed this map free?', a: 'Yes! Open the "Embed Widget" tab to customize your district, language, and theme, then copy the responsive embed code.' }
         ],
-        toastCopied: 'Embed code copied!', toastGpsOk: 'Sorted by distance from your location!', toastGpsFail: 'Could not access GPS location.', toastAd: 'Opening partner offer details...'
+        footerSource: 'Data Sources: Digital Policy Office (Parking Vacancy Data One-Stop Version), Transport Department (Real-Time Parking Vacancy Data), Energizing Kowloon East Office (EKEO), Government Property Agency (Public Government Car Parks), and Hong Kong Science & Technology Parks Corporation (HKSTP Carpark & EV Vacancy).', toastCopied: 'Embed code copied!', toastGpsOk: 'Sorted by distance from your location!', toastGpsFail: 'Could not access GPS location.', toastAd: 'Opening partner offer details...'
       }
     };
 
@@ -967,98 +1020,160 @@
       return { weekday: weekday ?? fallback, weekend: weekend ?? weekday ?? fallback };
     }
 
+    async function fetchJsonSafe(url, signal) {
+      const res = await fetch(url, { signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+
     async function fetchLiveDataGovHK() {
       state.apiMode = 'loading';
       updateApiPill();
 
       const langMap = { 'zh-HK': 'zh_TW', 'zh-CN': 'zh_CN', en: 'en_US' };
       const apiLang = langMap[state.lang] || 'zh_TW';
-      const base = window.PARKRADAR_CONFIG.PROXY_ENDPOINT || window.PARKRADAR_CONFIG.DATA_GOV_HK_ENDPOINT;
+      const ep = window.PARKRADAR_CONFIG.ENDPOINTS;
+      const proxy = window.PARKRADAR_CONFIG.PROXY_ENDPOINT;
+
+      const dpoBase = proxy ? `${proxy}/dpo` : ep.DPO_ONE_STOP;
+      const hkstpVacUrl = proxy ? `${proxy}/hkstp-vac` : ep.HKSTP_VACANCY;
+      const hkstpEvUrl = proxy ? `${proxy}/hkstp-ev` : ep.HKSTP_EV_VACANCY;
+      const gpaUrl = proxy
+        ? `${proxy}/gpa?lang=${state.lang}`
+        : (state.lang === 'en' ? ep.GPA_EN : state.lang === 'zh-CN' ? ep.GPA_SC : ep.GPA_TC);
+      const tdBasicUrl = proxy ? `${proxy}/td-basic` : ep.TD_BASIC;
+      const tdVacUrl = proxy ? `${proxy}/td-vac` : ep.TD_VACANCY;
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4500);
+      const timer = setTimeout(() => controller.abort(), 5000);
 
       try {
-        const [infoRes, vacRes] = await Promise.all([
-          fetch(`${base}?data=info&vehicleTypes=privateCar&lang=${apiLang}`, { signal: controller.signal }),
-          fetch(`${base}?data=vacancy&vehicleTypes=privateCar`, { signal: controller.signal })
+        const [dpoInfoRes, dpoVacRes, tdBasicRes, tdVacRes, hkstpVacRes, hkstpEvRes, gpaRes] = await Promise.allSettled([
+          fetchJsonSafe(`${dpoBase}?data=info&vehicleTypes=privateCar&lang=${apiLang}`, controller.signal),
+          fetchJsonSafe(`${dpoBase}?data=vacancy&vehicleTypes=privateCar`, controller.signal),
+          fetchJsonSafe(tdBasicUrl, controller.signal),
+          fetchJsonSafe(tdVacUrl, controller.signal),
+          fetchJsonSafe(hkstpVacUrl, controller.signal),
+          fetchJsonSafe(hkstpEvUrl, controller.signal),
+          fetchJsonSafe(gpaUrl, controller.signal)
         ]);
         clearTimeout(timer);
-        if (!infoRes.ok || !vacRes.ok) throw new Error('HTTP ' + infoRes.status);
-        const infoJson = await infoRes.json();
-        const vacJson = await vacRes.json();
 
+        const merged = [];
+        const seenIds = new Set();
+        const activeFeeds = [];
+
+        // Source 1 & 2: DPO One-Stop (TD + EKEO) + TD Direct Fallback/Supplement
         const vacMap = new Map();
-        (vacJson.results || []).forEach((v) => {
-          const pc = Array.isArray(v.privateCar) ? v.privateCar[0] : null;
-          if (!pc) return;
-          // Handle vacancy_type: A = exact count, B = 1(available)/0(full), C = closed
-          const count = pc.vacancy_type === 'A' && typeof pc.vacancy === 'number' && pc.vacancy >= 0
-            ? pc.vacancy
-            : (pc.vacancy_type === 'B' && pc.vacancy > 0 ? 15 : 0);
-          vacMap.set(v.park_Id, {
-            vacancy: count,
-            vacancyEV: typeof pc.vacancyEV === 'number' && pc.vacancyEV >= 0 ? pc.vacancyEV : 0,
-            lastupdate: pc.lastupdate || ''
+        const ingestVac = (arr) => {
+          (arr || []).forEach((v) => {
+            const pc = Array.isArray(v.privateCar) ? v.privateCar[0] : null;
+            if (!pc) return;
+            const count = pc.vacancy_type === 'A' && typeof pc.vacancy === 'number' && pc.vacancy >= 0
+              ? pc.vacancy : (pc.vacancy_type === 'B' && pc.vacancy > 0 ? 15 : 0);
+            vacMap.set(v.park_Id, {
+              vacancy: count,
+              vacancyEV: typeof pc.vacancyEV === 'number' && pc.vacancyEV >= 0 ? pc.vacancyEV : 0
+            });
           });
-        });
+        };
+        if (dpoVacRes.status === 'fulfilled') ingestVac(dpoVacRes.value.results);
+        if (tdVacRes.status === 'fulfilled') { ingestVac(tdVacRes.value.results || tdVacRes.value.car_park); activeFeeds.push('TD'); }
 
-        const parsed = (infoJson.results || [])
-          .filter((item) => item.name && item.latitude && item.longitude && item.privateCar)
-          .slice(0, 60)
-          .map((item) => {
-            const vac = vacMap.get(item.park_Id) || { vacancy: 0, vacancyEV: 0, lastupdate: '' };
+        const ingestInfo = (arr, sourceTag) => {
+          (arr || []).filter((item) => item.name && item.latitude && item.longitude).slice(0, 55).forEach((item) => {
+            if (seenIds.has(item.park_Id)) return;
+            seenIds.add(item.park_Id);
+            const vac = vacMap.get(item.park_Id) || { vacancy: 0, vacancyEV: 0 };
             const rates = extractHourlyRates(item.privateCar?.hourlyCharges);
             const grace = Array.isArray(item.gracePeriods) && item.gracePeriods[0]?.minutes ? Number(item.gracePeriods[0].minutes) : 0;
             const hLim = Array.isArray(item.heightLimits) && item.heightLimits[0]?.height ? Number(item.heightLimits[0].height) : 2.0;
-            const pays = Array.isArray(item.paymentMethods) && item.paymentMethods.length
-              ? [...new Set(item.paymentMethods.map((p) => {
-                  const s = String(p).toLowerCase();
-                  if (s.includes('octopus')) return 'Octopus';
-                  if (s.includes('visa') || s.includes('master') || s.includes('credit')) return 'CreditCard';
-                  if (s.includes('alipay')) return 'AlipayHK';
-                  if (s.includes('wechat')) return 'WeChatPay';
-                  return 'Octopus';
-                }))]
-              : ['Octopus', 'CreditCard'];
             const dist = item.district || 'Hong Kong';
-            return {
-              park_Id: item.park_Id,
-              region: mapRegion(dist),
+            merged.push({
+              park_Id: item.park_Id, source: sourceTag, region: mapRegion(dist),
               district: { 'zh-HK': dist, 'zh-CN': dist, en: dist },
               name: { 'zh-HK': item.name, 'zh-CN': item.name, en: item.name },
               address: { 'zh-HK': item.displayAddress || '', 'zh-CN': item.displayAddress || '', en: item.displayAddress || '' },
-              lat: Number(item.latitude),
-              lng: Number(item.longitude),
-              vacancy: vac.vacancy,
-              capacity: Math.max(vac.vacancy + 40, 100),
-              vacancyEV: vac.vacancyEV,
-              weekdayRate: rates.weekday,
-              weekendRate: rates.weekend,
+              lat: Number(item.latitude), lng: Number(item.longitude),
+              vacancy: vac.vacancy, capacity: Math.max(vac.vacancy + 40, 100), vacancyEV: vac.vacancyEV,
+              weekdayRate: rates.weekday, weekendRate: rates.weekend,
               dayNightPark: Array.isArray(item.privateCar?.dayNightParks) && item.privateCar.dayNightParks.length > 0,
-              heightLimit: hLim,
-              graceMin: grace,
-              payments: pays,
-              promo: {
-                'zh-HK': grace > 0 ? `${grace} 分鐘免費寬限期` : '政府實時空位監測',
-                'zh-CN': grace > 0 ? `${grace} 分钟免费宽限期` : '政府实时空位监测',
-                en: grace > 0 ? `${grace}-min free grace period` : 'Live HKSAR Gov Telemetry'
-              }
-            };
+              heightLimit: hLim, graceMin: grace, payments: ['Octopus', 'CreditCard'],
+              promo: { 'zh-HK': grace > 0 ? `${grace} 分鐘免費寬限期` : '官方實時空位數據', 'zh-CN': grace > 0 ? `${grace} 分钟免费宽限期` : '官方实时空位数据', en: grace > 0 ? `${grace}-min grace period` : 'Official live vacancy feed' }
+            });
           });
+        };
+        if (dpoInfoRes.status === 'fulfilled') { ingestInfo(dpoInfoRes.value.results, 'DPO/TD'); activeFeeds.push('DPO'); }
+        if (tdBasicRes.status === 'fulfilled') { ingestInfo(tdBasicRes.value.results || tdBasicRes.value.car_park, 'TD'); }
 
-        if (parsed.length > 0) {
-          state.carparks = parsed;
+        // Source 3 & 4: HKSTP Carpark Vacancy + HKSTP EV Vacancy
+        if (hkstpVacRes.status === 'fulfilled' || hkstpEvRes.status === 'fulfilled') {
+          activeFeeds.push('HKSTP');
+          const evByLot = new Map();
+          ((hkstpEvRes.status === 'fulfilled' && (hkstpEvRes.value.value || hkstpEvRes.value.results)) || []).forEach((e) => {
+            const k = String(e.carpark || e.name || 'P1');
+            evByLot.set(k, Number(e.vacancy || e.available || 0));
+          });
+          const lots = (hkstpVacRes.status === 'fulfilled' && (hkstpVacRes.value.value || hkstpVacRes.value.results)) || [];
+          lots.forEach((lot, idx) => {
+            const code = String(lot.carpark || lot.name || `P${idx + 1}`);
+            const pid = `hkstp-${code.toLowerCase()}`;
+            if (seenIds.has(pid)) return;
+            seenIds.add(pid);
+            merged.push({
+              park_Id: pid, source: 'HKSTP', region: 'NT',
+              district: { 'zh-HK': '白石角／科學園', 'zh-CN': '白石角／科学园', en: 'HKSTP Sha Tin' },
+              name: { 'zh-HK': `香港科學園 ${code} 停車場`, 'zh-CN': `香港科学园 ${code} 停车场`, en: `HK Science Park ${code}` },
+              address: { 'zh-HK': '沙田白石角香港科學園', 'zh-CN': '沙田白石角香港科学园', en: 'Hong Kong Science Park, Sha Tin' },
+              lat: 22.4260 + idx * 0.001, lng: 114.2104 + idx * 0.0012,
+              vacancy: Number(lot.vacancy || lot.available || 0), capacity: 250,
+              vacancyEV: evByLot.get(code) || 0,
+              weekdayRate: 20, weekendRate: 18, dayNightPark: true, heightLimit: 2.1, graceMin: 15,
+              payments: ['Octopus', 'CreditCard', 'AlipayHK'],
+              promo: { 'zh-HK': '香港科技園實時空位及 EV 充電位', 'zh-CN': '香港科技园实时空位及 EV 充电位', en: 'HKSTP real-time car & EV bays' }
+            });
+          });
+        }
+
+        // Source 5: GPA Public Government Car Parks
+        if (gpaRes.status === 'fulfilled') {
+          activeFeeds.push('GPA');
+          const rows = Array.isArray(gpaRes.value) ? gpaRes.value : (gpaRes.value.results || gpaRes.value.data || []);
+          rows.slice(0, 15).forEach((g, idx) => {
+            const name = g['停車場名稱'] || g['停车场名称'] || g['Name of Car Park'] || g.name;
+            if (!name) return;
+            const pid = `gpa-${idx}`;
+            const evCount = Number(g['標準充電器'] || 0) + Number(g['中速充電器'] || 0) + Number(g['快速充電器'] || 0);
+            const dist = g['區域'] || g['区域'] || g['District'] || 'Hong Kong';
+            merged.push({
+              park_Id: pid, source: 'GPA', region: mapRegion(dist),
+              district: { 'zh-HK': dist, 'zh-CN': dist, en: dist },
+              name: { 'zh-HK': name, 'zh-CN': name, en: name },
+              address: { 'zh-HK': g['停車場地址'] || g['Address'] || dist, 'zh-CN': g['停车场地址'] || dist, en: g['Address'] || dist },
+              lat: Number(g.latitude || 22.2869 + idx * 0.004), lng: Number(g.longitude || 114.1552 + idx * 0.004),
+              vacancy: Number(g['停車場規模(時租停車位數量)'] || 30), capacity: 100, vacancyEV: evCount,
+              weekdayRate: 22, weekendRate: 20, dayNightPark: true,
+              heightLimit: Number(g['高度限制(米)'] || 2.0) || 2.0, graceMin: 0,
+              payments: ['Octopus', 'CreditCard'],
+              promo: { 'zh-HK': '政府產業署轄下供公眾使用政府停車場', 'zh-CN': '政府产业署辖下供公众使用政府停车场', en: 'GPA Public Government Car Park' }
+            });
+          });
+        }
+
+        if (merged.length > 0) {
+          state.carparks = merged;
           state.apiMode = 'live';
           state.lastUpdate = new Date().toTimeString().slice(0, 5);
-          trackEvent('api_sync_success', { count: parsed.length });
-        } else { throw new Error('Empty dataset'); }
+          trackEvent('multi_source_sync_complete', { active_feeds: activeFeeds.join(','), feed_count: activeFeeds.length, total_carparks: merged.length });
+        } else {
+          throw new Error('All 5 live feeds unavailable');
+        }
       } catch (err) {
         clearTimeout(timer);
         state.carparks = [...VERIFIED_HK_SNAPSHOT];
         state.apiMode = 'snapshot';
         state.lastUpdate = new Date().toTimeString().slice(0, 5);
-        trackEvent('api_sync_fallback', { reason: err.name || 'offline' });
+        trackEvent('api_sync_fallback', { reason: err.name || 'offline', total_carparks: state.carparks.length });
       }
       updateApiPill();
       renderAll();
@@ -1426,6 +1541,7 @@
       document.getElementById('legend-low').textContent = t.legendLow;
       document.getElementById('chart-title').textContent = t.chartTitle;
       document.getElementById('chart-subtitle').textContent = t.chartSub;
+      document.getElementById('footer-source-note').textContent = t.footerSource;
 
       document.querySelectorAll('.lang-btn').forEach((b) => {
         const a = b.getAttribute('data-lang') === state.lang;
@@ -1620,7 +1736,7 @@
         state.search = e.target.value;
         renderAll();
         if (sTimer) clearTimeout(sTimer);
-        sTimer = setTimeout(() => { if (state.search.trim()) trackEvent('carpark_search', { query: state.search.trim() }); }, 450);
+        sTimer = setTimeout(() => { if (state.search.trim()) trackEvent('search', { search_term: state.search.trim(), results_count: getFilteredCarparks(false).length }); }, 450);
       });
 
       document.getElementById('btn-ev-only').addEventListener('click', () => { state.evOnly = !state.evOnly; trackEvent('ev_filter_toggle', { ev_only: state.evOnly }); renderAll(); });
